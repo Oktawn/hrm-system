@@ -79,6 +79,7 @@ export class EmployeesService {
     const employee = await employeeRepository.findOne({
       where: { user: { id: id } },
       relations: ["department", "position", "user", "assignedManager", "assignedManager.user"],
+      cache: true,
     });
     if (!employee) {
       throw createError(404, "Employee not found");

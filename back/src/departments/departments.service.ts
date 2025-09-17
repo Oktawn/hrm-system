@@ -6,7 +6,11 @@ export class DepartmentsService {
     try {
       const departments = await departmentRepository.find({
         relations: ["employees", "positions"],
-        order: { name: "ASC" }
+        order: { name: "ASC" },
+        cache: {
+          id: "departments_all",
+          milliseconds: 50000
+        }
       });
       return departments;
     } catch (error) {

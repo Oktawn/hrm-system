@@ -1,9 +1,7 @@
 import { DataSource } from 'typeorm';
-import dotenv from 'dotenv';
 import "reflect-metadata";
 import { envConfig } from './config/config';
 
-dotenv.config();
 
 export const AppDataSource = new DataSource({
   type: "postgres",
@@ -15,14 +13,12 @@ export const AppDataSource = new DataSource({
   entities: [__dirname + '/../**/*.entity{.ts,.js}'],
   synchronize: false,
   cache: {
-    type: "redis",
+    type: "ioredis",
     options: {
-      socket: {
-        host: envConfig.get("REDIS_HOST"),
-        port: 6379
-      }
+      host: "hrm-redis",
+      port: 6379,
+      db: 0
     },
-    ignoreErrors: true,
-    duration: 10000
+    duration: 600000
   },
 });
