@@ -10,6 +10,7 @@ interface IEnvConfig {
   DB_EXTERNAL_PORT: number;
   DB_PORT: number;
   ORIGIN_FRONTEND: string;
+  REDIS_HOST: string;
   ORIGIN_BOT: string;
   ORIGIN_HOST_URL_BOT: string;
 }

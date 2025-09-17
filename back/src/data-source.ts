@@ -15,6 +15,14 @@ export const AppDataSource = new DataSource({
   entities: [__dirname + '/../**/*.entity{.ts,.js}'],
   synchronize: false,
   cache: {
+    type: "redis",
+    options: {
+      socket: {
+        host: envConfig.get("REDIS_HOST"),
+        port: 6379
+      }
+    },
+    ignoreErrors: true,
     duration: 10000
   },
 });
