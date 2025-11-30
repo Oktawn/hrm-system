@@ -1,6 +1,6 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import type { CreateRequestData, RequestFilter, Request } from '../types/request.types';
 import { api } from './auth.service';
+import type { CreateRequestData, Request, RequestFilter } from '../types/request.types';
+
 
 class RequestsService {
   async getAll(filter?: RequestFilter): Promise<{ success: boolean; data: Request[]; meta?: any }> {
@@ -37,7 +37,10 @@ class RequestsService {
     return response.data;
   }
 
-  async createWithFiles(requestData: CreateRequestData, files: File[]): Promise<{ success: boolean; data: Request; message?: string }> {
+  async createWithFiles(
+    requestData: CreateRequestData,
+    files: File[],
+  ): Promise<{ success: boolean; data: Request; message?: string }> {
     const formData = new FormData();
 
     Object.entries(requestData).forEach(([key, value]) => {
@@ -58,7 +61,10 @@ class RequestsService {
     return response.data;
   }
 
-  async update(id: number, requestData: Partial<CreateRequestData>): Promise<{ success: boolean; data: Request; message?: string }> {
+  async update(
+    id: number,
+    requestData: Partial<CreateRequestData>,
+  ): Promise<{ success: boolean; data: Request; message?: string }> {
     const response = await api.put(`/requests/update/${id}`, { id, ...requestData });
     return response.data;
   }

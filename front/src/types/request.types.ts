@@ -1,4 +1,4 @@
-import type { FileAttachment } from "./document.types";
+import type { FileAttachment } from './document.types';
 
 export type RequestPriority = 'low'
   | 'medium'

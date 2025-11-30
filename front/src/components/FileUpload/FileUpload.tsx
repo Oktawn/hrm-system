@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { Upload, Button, List, Typography, message } from 'antd';
+
 import { UploadOutlined, DeleteOutlined, DownloadOutlined, EyeOutlined } from '@ant-design/icons';
+import { Upload, Button, List, Typography, message } from 'antd';
 import type { UploadFile, UploadProps } from 'antd';
+
 import { api } from '../../services/auth.service';
 import type { FileUploadProps } from '../../types/document.types';
 
@@ -12,7 +14,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
   onChange,
   maxFiles = 5,
   disabled = false,
-  showDownload = false
+  showDownload = false,
 }) => {
   const [uploading, setUploading] = useState(false);
   const [fileList, setFileList] = useState<UploadFile[]>([]);
@@ -27,7 +29,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
       setFileList(info.fileList);
     },
     onRemove: (file) => {
-      setFileList(prev => prev.filter(item => item.uid !== file.uid));
+      setFileList((prev) => prev.filter((item) => item.uid !== file.uid));
     },
   };
 
@@ -67,14 +69,14 @@ export const FileUpload: React.FC<FileUploadProps> = ({
   };
 
   const handleRemoveAttachment = (filename: string) => {
-    const newAttachments = value.filter(att => att.filename !== filename);
+    const newAttachments = value.filter((att) => att.filename !== filename);
     onChange?.(newAttachments);
   };
 
   const handleDownload = async (filename: string) => {
     try {
       const response = await api.get(`/uploads/download/${filename}`, {
-        responseType: 'blob'
+        responseType: 'blob',
       });
 
       const contentType = response.headers['content-type'] || 'application/octet-stream';
@@ -97,7 +99,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
   const handleView = async (filename: string) => {
     try {
       const response = await api.get(`/uploads/view/${filename}`, {
-        responseType: 'blob'
+        responseType: 'blob',
       });
 
       const contentType = response.headers['content-type'] || 'application/octet-stream';
@@ -136,7 +138,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
           </Upload>
           {fileList.length > 0 && (
             <Button
-              type="primary"
+              type='primary'
               onClick={handleUpload}
               loading={uploading}
               style={{ marginTop: 8 }}
@@ -149,48 +151,48 @@ export const FileUpload: React.FC<FileUploadProps> = ({
 
       {value.length > 0 && (
         <List
-          size="small"
+          size='small'
           dataSource={value}
           renderItem={(attachment) => (
             <List.Item
               actions={[
                 ...(isImage(attachment.mimetype) ? [
                   <Button
-                    key="view"
-                    type="text"
-                    size="small"
+                    key='view'
+                    type='text'
+                    size='small'
                     icon={<EyeOutlined />}
                     onClick={() => handleView(attachment.filename)}
-                    title="Просмотр"
-                  />
+                    title='Просмотр'
+                  />,
                 ] : []),
                 ...(showDownload ? [
                   <Button
-                    key="download"
-                    type="text"
-                    size="small"
+                    key='download'
+                    type='text'
+                    size='small'
                     icon={<DownloadOutlined />}
                     onClick={() => handleDownload(attachment.filename)}
-                    title="Скачать"
-                  />
+                    title='Скачать'
+                  />,
                 ] : []),
                 ...(!disabled ? [
                   <Button
-                    key="delete"
-                    type="text"
-                    size="small"
+                    key='delete'
+                    type='text'
+                    size='small'
                     danger
                     icon={<DeleteOutlined />}
                     onClick={() => handleRemoveAttachment(attachment.filename)}
-                    title="Удалить"
-                  />
-                ] : [])
+                    title='Удалить'
+                  />,
+                ] : []),
               ]}
             >
               <List.Item.Meta
                 title={attachment.originalName}
                 description={
-                  <Text type="secondary">
+                  <Text type='secondary'>
                     {formatFileSize(attachment.size)} • {new Date(attachment.uploadDate).toLocaleString()}
                   </Text>
                 }

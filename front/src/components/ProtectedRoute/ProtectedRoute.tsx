@@ -1,6 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
+
 import { Spin } from 'antd';
+import { Navigate, useLocation } from 'react-router-dom';
+
 import { useAuthStore } from '../../stores/auth.store';
 
 interface ProtectedRouteProps {
@@ -29,15 +31,15 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        minHeight: '100vh'
+        minHeight: '100vh',
       }}>
-        <Spin size="large" />
+        <Spin size='large' />
       </div>
     );
   }
 
   if (!isAuthenticated) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
+    return <Navigate to='/login' state={{ from: location }} replace />;
   }
 
   return <>{children}</>;

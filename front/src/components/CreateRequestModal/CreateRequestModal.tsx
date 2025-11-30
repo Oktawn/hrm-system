@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+
 import {
   Modal,
   Form,
@@ -9,11 +10,14 @@ import {
   message,
   InputNumber,
 } from 'antd';
-import { useAuthStore } from '../../stores/auth.store';
-import requestsAPI from '../../services/requests.service';
-import SimpleFileUpload from '../SimpleFileUpload/SimpleFileUpload';
 import dayjs from 'dayjs';
+
+import requestsAPI from '../../services/requests.service';
+import { useAuthStore } from '../../stores/auth.store';
 import type { CreateRequestData } from '../../types/request.types';
+import SimpleFileUpload from '../SimpleFileUpload/SimpleFileUpload';
+
+
 
 const { TextArea } = Input;
 const { Option } = Select;
@@ -113,88 +117,88 @@ export function CreateRequestModal({ visible, onClose, onRequestCreated }: Creat
 
   return (
     <Modal
-      title="Создать заявку"
+      title='Создать заявку'
       open={visible}
       onCancel={handleCancel}
       footer={[
-        <Button key="cancel" onClick={handleCancel}>
+        <Button key='cancel' onClick={handleCancel}>
           Отмена
         </Button>,
         <Button
-          key="submit"
-          type="primary"
+          key='submit'
+          type='primary'
           loading={loading}
           onClick={handleSubmit}
         >
           Создать заявку
-        </Button>
+        </Button>,
       ]}
       width={600}
       destroyOnHidden={true}
     >
       <Form
         form={form}
-        layout="vertical"
+        layout='vertical'
         preserve={false}
       >
         <Form.Item
-          name="type"
-          label="Тип заявки"
+          name='type'
+          label='Тип заявки'
           rules={[{ required: true, message: 'Пожалуйста, выберите тип заявки' }]}
         >
           <Select
-            placeholder="Выберите тип заявки"
+            placeholder='Выберите тип заявки'
             onChange={(value) => setRequestType(value)}
           >
-            <Option value="document">Запрос документа</Option>
-            <Option value="certificate">Справка</Option>
-            <Option value="leave_vacation">Отпуск</Option>
-            <Option value="leave_sick">Больничный</Option>
-            <Option value="leave_personal">Личный отпуск</Option>
+            <Option value='document'>Запрос документа</Option>
+            <Option value='certificate'>Справка</Option>
+            <Option value='leave_vacation'>Отпуск</Option>
+            <Option value='leave_sick'>Больничный</Option>
+            <Option value='leave_personal'>Личный отпуск</Option>
           </Select>
         </Form.Item>
 
         <Form.Item
-          name="title"
-          label="Название заявки"
+          name='title'
+          label='Название заявки'
           rules={[
             { required: true, message: 'Пожалуйста, введите название заявки' },
-            { min: 3, message: 'Название должно содержать минимум 3 символа' }
+            { min: 3, message: 'Название должно содержать минимум 3 символа' },
           ]}
         >
-          <Input placeholder="Введите название заявки" />
+          <Input placeholder='Введите название заявки' />
         </Form.Item>
 
         <Form.Item
-          name="description"
-          label="Описание"
+          name='description'
+          label='Описание'
           rules={[{ required: true, message: 'Пожалуйста, введите описание заявки' }]}
         >
           <TextArea
             rows={4}
-            placeholder="Введите подробное описание заявки"
+            placeholder='Введите подробное описание заявки'
           />
         </Form.Item>
 
         <div style={{ display: 'flex', gap: '16px' }}>
           <Form.Item
-            name="priority"
-            label="Приоритет"
+            name='priority'
+            label='Приоритет'
             style={{ flex: 1 }}
-            initialValue="medium"
+            initialValue='medium'
           >
-            <Select placeholder="Выберите приоритет">
-              <Option value="low">Низкий</Option>
-              <Option value="medium">Средний</Option>
-              <Option value="high">Высокий</Option>
-              <Option value="critical">Критический</Option>
+            <Select placeholder='Выберите приоритет'>
+              <Option value='low'>Низкий</Option>
+              <Option value='medium'>Средний</Option>
+              <Option value='high'>Высокий</Option>
+              <Option value='critical'>Критический</Option>
             </Select>
           </Form.Item>
 
           {isLeaveRequest && (
             <Form.Item
-              name="duration"
-              label="Продолжительность (дни)"
+              name='duration'
+              label='Продолжительность (дни)'
               style={{ flex: 1 }}
               rules={[
                 {
@@ -206,14 +210,14 @@ export function CreateRequestModal({ visible, onClose, onRequestCreated }: Creat
                     }
 
                     return Promise.resolve();
-                  }
-                }
+                  },
+                },
               ]}
             >
               <InputNumber
                 min={1}
                 max={requestType === 'leave_vacation' ? 30 : 365}
-                placeholder="Количество дней"
+                placeholder='Количество дней'
                 style={{ width: '100%' }}
               />
             </Form.Item>
@@ -222,8 +226,8 @@ export function CreateRequestModal({ visible, onClose, onRequestCreated }: Creat
 
         {isLeaveRequest && (
           <Form.Item
-            name="dateRange"
-            label="Период отпуска"
+            name='dateRange'
+            label='Период отпуска'
             rules={[
               { required: true, message: 'Пожалуйста, выберите период' },
               {
@@ -245,8 +249,8 @@ export function CreateRequestModal({ visible, onClose, onRequestCreated }: Creat
                   }
 
                   return Promise.resolve();
-                }
-              }
+                },
+              },
             ]}
           >
             <RangePicker
@@ -266,13 +270,13 @@ export function CreateRequestModal({ visible, onClose, onRequestCreated }: Creat
           </Form.Item>
         )}
 
-        <Form.Item label="Прикрепить файлы">
+        <Form.Item label='Прикрепить файлы'>
           <SimpleFileUpload
             files={attachments}
             onFilesChange={setAttachments}
             maxFiles={5}
             maxSize={10 * 1024 * 1024}
-            accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt"
+            accept='.pdf,.doc,.docx,.jpg,.jpeg,.png,.txt'
           />
         </Form.Item>
       </Form>

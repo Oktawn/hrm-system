@@ -1,5 +1,6 @@
-import type { Employee } from '../types/employee.types';
 import { api } from './auth.service';
+import type { Employee } from '../types/employee.types';
+
 
 export interface Position {
   id: number;
@@ -45,7 +46,10 @@ class PositionsService {
     return response.data;
   }
 
-  async update(id: number, positionData: Partial<CreatePositionData>): Promise<{ success: boolean; data: Position; message: string }> {
+  async update(
+    id: number,
+    positionData: Partial<CreatePositionData>,
+  ): Promise<{ success: boolean; data: Position; message: string }> {
     const response = await api.put(`/positions/${id}`, positionData);
     return response.data;
   }

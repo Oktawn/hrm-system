@@ -1,6 +1,7 @@
+import { api } from './auth.service';
 import type { TaskPriority, TaskStatus } from '../types/common.types';
 import type { FileAttachment } from '../types/document.types';
-import { api } from './auth.service';
+
 
 export interface Task {
   id: number;
@@ -75,7 +76,7 @@ class TasksService {
       Object.entries(filter).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
           if (Array.isArray(value)) {
-            value.forEach(v => params.append(key, v));
+            value.forEach((v) => params.append(key, v));
           } else {
             params.append(key, value.toString());
           }
@@ -127,13 +128,14 @@ class TasksService {
     return response.data;
   }
 
-  async createWithFiles(taskData: CreateTaskData, files: File[]): Promise<{ success: boolean; data: Task; message?: string }> {
+  async createWithFiles(taskData: CreateTaskData, files: File[]):
+    Promise<{ success: boolean; data: Task; message?: string }> {
     const formData = new FormData();
 
     Object.entries(taskData).forEach(([key, value]) => {
       if (value !== undefined && value !== null) {
         if (Array.isArray(value)) {
-          value.forEach(v => formData.append(key, v.toString()));
+          value.forEach((v) => formData.append(key, v.toString()));
         } else {
           formData.append(key, value.toString());
         }
@@ -152,7 +154,8 @@ class TasksService {
     return response.data;
   }
 
-  async update(id: number, taskData: Partial<CreateTaskData>): Promise<{ success: boolean; data: Task; message?: string }> {
+  async update(id: number, taskData: Partial<CreateTaskData>):
+    Promise<{ success: boolean; data: Task; message?: string }> {
     const response = await api.put(`/tasks/update/${id}`, { idTask: id, ...taskData });
     return response.data;
   }

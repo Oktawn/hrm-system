@@ -1,5 +1,5 @@
-import { Upload, Button, List, Typography, message } from 'antd';
 import { UploadOutlined, DeleteOutlined } from '@ant-design/icons';
+import { Upload, Button, List, Typography, message } from 'antd';
 import type { UploadProps } from 'antd';
 
 const { Text } = Typography;
@@ -17,7 +17,7 @@ export function SimpleFileUpload({
   onFilesChange,
   maxFiles = 5,
   maxSize = 10 * 1024 * 1024,
-  accept = '.pdf,.doc,.docx,.jpg,.jpeg,.png,.txt'
+  accept = '.pdf,.doc,.docx,.jpg,.jpeg,.png,.txt',
 }: SimpleFileUploadProps) {
   const uploadProps: UploadProps = {
     name: 'files',
@@ -72,26 +72,26 @@ export function SimpleFileUpload({
       {files.length > 0 && (
         <div style={{ marginTop: 16 }}>
           <List
-            size="small"
+            size='small'
             dataSource={files}
             renderItem={(file, index) => (
               <List.Item
                 actions={[
                   <Button
-                    key="delete"
-                    type="text"
-                    size="small"
+                    key='delete'
+                    type='text'
+                    size='small'
                     danger
                     icon={<DeleteOutlined />}
                     onClick={() => handleRemoveFile(index)}
-                    title="Удалить"
-                  />
+                    title='Удалить'
+                  />,
                 ]}
               >
                 <List.Item.Meta
                   title={file.name}
                   description={
-                    <Text type="secondary">
+                    <Text type='secondary'>
                       {formatFileSize(file.size)}
                     </Text>
                   }

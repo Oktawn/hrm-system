@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Layout, Menu, Avatar, Dropdown, Space, Typography, Button, type MenuProps } from 'antd';
+
 import {
   UserOutlined,
   SettingOutlined,
@@ -13,7 +13,9 @@ import {
   FolderOpenOutlined,
   BarChartOutlined,
 } from '@ant-design/icons';
+import { Layout, Menu, Avatar, Dropdown, Space, Typography, Button, type MenuProps } from 'antd';
 import { useNavigate, useLocation } from 'react-router-dom';
+
 import { useAuthStore } from '../../stores/auth.store';
 import './AppLayout.css';
 
@@ -110,56 +112,56 @@ export function AppLayout({ children }: AppLayoutProps) {
         trigger={null}
         collapsible
         collapsed={collapsed}
-        className="app-sider"
+        className='app-sider'
         width={256}
         collapsedWidth={80}
       >
-        <div className="app-logo">
+        <div className='app-logo'>
           <Text strong style={{ color: 'white', fontSize: collapsed ? '14px' : '18px' }}>
             {collapsed ? 'HR' : 'HR System'}
           </Text>
         </div>
         <Menu
-          theme="dark"
-          mode="inline"
+          theme='dark'
+          mode='inline'
           selectedKeys={selectedKeys}
           items={navigationItems}
-          className="app-menu"
+          className='app-menu'
         />
       </Sider>
 
       <Layout>
-        <Header className="app-header">
-          <div className="header-left">
+        <Header className='app-header'>
+          <div className='header-left'>
             <Button
-              type="text"
+              type='text'
               icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
               onClick={() => setCollapsed(!collapsed)}
-              className="collapse-btn"
+              className='collapse-btn'
             />
           </div>
 
-          <div className="header-right">
+          <div className='header-right'>
             <Space>
               <Text style={{ color: 'rgba(0, 0, 0, 0.65)' }}>
                 {user?.firstName} {user?.lastName || user?.email}
               </Text>
               <Dropdown
                 menu={{ items: userMenuItems }}
-                placement="bottomRight"
+                placement='bottomRight'
                 trigger={['click']}
               >
                 <Avatar
                   style={{ cursor: 'pointer' }}
                   icon={<UserOutlined />}
-                  size="default"
+                  size='default'
                 />
               </Dropdown>
             </Space>
           </div>
         </Header>
 
-        <Content className="app-content">
+        <Content className='app-content'>
           {children}
         </Content>
       </Layout>

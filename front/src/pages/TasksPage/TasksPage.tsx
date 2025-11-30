@@ -1,19 +1,21 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Layout, Typography, Card, Table, Tag, Space, Button, Input, Select } from 'antd';
+
 import { PlusOutlined, SearchOutlined, EyeOutlined } from '@ant-design/icons';
-import { useAuthStore } from '../../stores/auth.store';
-import tasksAPI, { type Task, type TaskFilter } from '../../services/tasks.service';
-import employeesAPI from '../../services/employees.service';
-import TaskDetail from '../../components/TaskDetail/TaskDetail';
+import { Layout, Typography, Card, Table, Tag, Space, Button, Input, Select } from 'antd';
+import { useSearchParams } from 'react-router-dom';
+
 import CreateTaskModal from '../../components/CreateTaskModal/CreateTaskModal';
+import TaskDetail from '../../components/TaskDetail/TaskDetail';
+import employeesAPI from '../../services/employees.service';
+import tasksAPI, { type Task, type TaskFilter } from '../../services/tasks.service';
+import { useAuthStore } from '../../stores/auth.store';
 import {
   getTaskStatusColor,
   getTaskStatusText,
   getPriorityColor,
   getPriorityText,
   TaskPriorityEnum,
-  TaskStatusEnum
+  TaskStatusEnum,
 } from '../../utils/status.utils';
 
 const { Content } = Layout;
@@ -52,15 +54,15 @@ export function TasksPage() {
 
         const [assignedResponse, createdResponse] = await Promise.all([
           tasksAPI.getByAssignee(user.employeeId),
-          tasksAPI.getByCreator(user.employeeId)
+          tasksAPI.getByCreator(user.employeeId),
         ]);
 
         const assignedTasks = assignedResponse.data || [];
         const createdTasks = createdResponse.data || [];
 
         const allTasks = [...assignedTasks];
-        createdTasks.forEach(createdTask => {
-          if (!allTasks.some(task => task.id === createdTask.id)) {
+        createdTasks.forEach((createdTask) => {
+          if (!allTasks.some((task) => task.id === createdTask.id)) {
             allTasks.push(createdTask);
           }
         });
@@ -92,7 +94,7 @@ export function TasksPage() {
         }
 
         setTasks(sortedTasks);
-        setPagination(prev => ({
+        setPagination((prev) => ({
           ...prev,
           total: sortedTasks.length,
           current: 1,
@@ -126,7 +128,7 @@ export function TasksPage() {
         setEmployees(response.data.data.map((emp: any) => ({
           id: emp.id,
           firstName: emp.firstName || '',
-          lastName: emp.lastName || ''
+          lastName: emp.lastName || '',
         })));
       }
     } catch (error) {
@@ -144,7 +146,7 @@ export function TasksPage() {
 
   useEffect(() => {
     if (myTasksFilter && user?.employeeId && !filter.assigneesId) {
-      setFilter(prev => ({ ...prev, assigneesId: [user.employeeId!] }));
+      setFilter((prev) => ({ ...prev, assigneesId: [user.employeeId!] }));
     }
   }, [filter.assigneesId, myTasksFilter, user?.employeeId]);
 
@@ -160,7 +162,7 @@ export function TasksPage() {
     const newSearchParams = new URLSearchParams(searchParams);
     newSearchParams.delete('myTasks');
     setSearchParams(newSearchParams);
-    setFilter(prev => {
+    setFilter((prev) => {
       const { ...rest } = prev;
       return rest;
     });
@@ -228,7 +230,7 @@ export function TasksPage() {
       key: 'assignees',
       width: '15%',
       render: (assignees: any[]) =>
-        assignees?.map(assignee => `${assignee.firstName} ${assignee.lastName}`).join(', ') || '—',
+        assignees?.map((assignee) => `${assignee.firstName} ${assignee.lastName}`).join(', ') || '—',
     },
     {
       title: 'Статус',
@@ -275,10 +277,10 @@ export function TasksPage() {
       render: (_: any, record: Task) => (
         <Space>
           <Button
-            type="text"
+            type='text'
             icon={<EyeOutlined />}
             onClick={() => handleTaskClick(record.id)}
-            title="Посмотреть детали"
+            title='Посмотреть детали'
           />
         </Space>
       ),
@@ -296,13 +298,13 @@ export function TasksPage() {
               </Title>
               {myTasksFilter && !isEmployee && (
                 <div style={{ marginTop: '8px' }}>
-                  <Tag closable onClose={clearMyTasksFilter} color="blue">
+                  <Tag closable onClose={clearMyTasksFilter} color='blue'>
                     Фильтр: Мои задачи
                   </Tag>
                 </div>
               )}
             </div>
-            <Button type="primary" icon={<PlusOutlined />} onClick={() => setCreateTaskModalVisible(true)}>
+            <Button type='primary' icon={<PlusOutlined />} onClick={() => setCreateTaskModalVisible(true)}>
               Создать задачу
             </Button>
           </div>
@@ -310,33 +312,33 @@ export function TasksPage() {
           <Space style={{ marginBottom: '16px' }}>
             {isManager && (
               <Input
-                placeholder="Поиск по названию"
+                placeholder='Поиск по названию'
                 prefix={<SearchOutlined />}
                 style={{ width: 200 }}
                 onChange={(e) => setFilter({ ...filter, title: e.target.value })}
               />
             )}
             <Select
-              placeholder="Статус"
+              placeholder='Статус'
               style={{ width: 150 }}
               allowClear
               value={filter.status}
               onChange={(value) => setFilter({ ...filter, status: value })}
             >
-              {Object.values(TaskStatusEnum).map(status => (
+              {Object.values(TaskStatusEnum).map((status) => (
                 <Option key={status} value={status}>
                   {getTaskStatusText(status)}
                 </Option>
               ))}
             </Select>
             <Select
-              placeholder="Приоритет"
+              placeholder='Приоритет'
               style={{ width: 150 }}
               allowClear
               value={filter.priority}
               onChange={(value) => setFilter({ ...filter, priority: value })}
             >
-              {Object.values(TaskPriorityEnum).map(priority => (
+              {Object.values(TaskPriorityEnum).map((priority) => (
                 <Option key={priority} value={priority}>
                   {getPriorityText(priority)}
                 </Option>
@@ -344,19 +346,19 @@ export function TasksPage() {
             </Select>
             {isManager && (
               <Select
-                placeholder="Исполнитель"
+                placeholder='Исполнитель'
                 style={{ width: 200 }}
                 allowClear
-                mode="multiple"
+                mode='multiple'
                 showSearch
-                optionFilterProp="children"
+                optionFilterProp='children'
                 filterOption={(input, option) =>
                   (option?.children?.toString().toLowerCase() ?? '').includes(input.toLowerCase())
                 }
                 value={filter.assigneesId}
                 onChange={(value) => setFilter({ ...filter, assigneesId: value })}
               >
-                {employees.map(emp => (
+                {employees.map((emp) => (
                   <Option key={emp.id} value={emp.id}>
                     {emp.firstName} {emp.lastName}
                   </Option>
@@ -371,11 +373,11 @@ export function TasksPage() {
             columns={columns}
             dataSource={tasks}
             loading={loading}
-            rowKey="id"
+            rowKey='id'
             onChange={handleTableChange}
             onRow={(record) => ({
               onClick: () => handleTaskClick(record.id),
-              style: { cursor: 'pointer' }
+              style: { cursor: 'pointer' },
             })}
             pagination={{
               current: pagination.current,

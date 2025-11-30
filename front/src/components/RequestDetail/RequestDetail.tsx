@@ -1,4 +1,14 @@
 import { useState, useEffect, useCallback } from 'react';
+
+import {
+  UserOutlined,
+  ClockCircleOutlined,
+  EditOutlined,
+  SaveOutlined,
+  CloseOutlined,
+  DownloadOutlined,
+  EyeOutlined,
+} from '@ant-design/icons';
 import {
   Drawer,
   Typography,
@@ -10,32 +20,24 @@ import {
   Divider,
   Input,
   Form,
-  message
+  message,
 } from 'antd';
-import {
-  UserOutlined,
-  ClockCircleOutlined,
-  EditOutlined,
-  SaveOutlined,
-  CloseOutlined,
-  DownloadOutlined,
-  EyeOutlined
-} from '@ant-design/icons';
-import { useAuthStore } from '../../stores/auth.store';
-import requestsAPI from '../../services/requests.service';
-import employeesAPI from '../../services/employees.service';
+
 import { api } from '../../services/auth.service';
-import StatusSelector from '../StatusSelector/StatusSelector';
+import employeesAPI from '../../services/employees.service';
+import requestsAPI from '../../services/requests.service';
+import { useAuthStore } from '../../stores/auth.store';
+import './RequestDetail.css';
+import type { FileAttachment } from '../../types/document.types';
+import type { Employee } from '../../types/employee.types';
+import type { Request, RequestStatus } from '../../types/request.types';
 import {
   getPriorityColor, getPriorityText,
   getRequestTypeText,
-  getRequestStatusText, getRequestStatusColor
+  getRequestStatusText, getRequestStatusColor,
 } from '../../utils/status.utils';
-import './RequestDetail.css';
-import type { Employee } from '../../types/employee.types';
-import type { Request, RequestStatus } from '../../types/request.types';
-import type { FileAttachment } from '../../types/document.types';
 import Comments from '../Comments/Comments';
+import StatusSelector from '../StatusSelector/StatusSelector';
 
 const { Title, Text } = Typography;
 const { TextArea } = Input;
@@ -70,7 +72,7 @@ export function RequestDetail({ requestId, visible, onClose, onRequestUpdate }: 
         title: response.data.title,
         description: response.data.description,
         priority: response.data.priority,
-        assigneeId: response.data.assignee?.id
+        assigneeId: response.data.assignee?.id,
       });
     } catch (error) {
       console.error('Ошибка загрузки заявки:', error);
@@ -119,7 +121,7 @@ export function RequestDetail({ requestId, visible, onClose, onRequestUpdate }: 
         title: values.title,
         description: values.description,
         priority: values.priority,
-        userId: request!.creator.id
+        userId: request!.creator.id,
       });
 
       await fetchRequestDetails();
@@ -143,7 +145,7 @@ export function RequestDetail({ requestId, visible, onClose, onRequestUpdate }: 
   const handleDownload = async (filename: string) => {
     try {
       const response = await api.get(`/uploads/download/${filename}`, {
-        responseType: 'blob'
+        responseType: 'blob',
       });
 
       const blob = new Blob([response.data]);
@@ -164,7 +166,7 @@ export function RequestDetail({ requestId, visible, onClose, onRequestUpdate }: 
   const handleView = async (filename: string) => {
     try {
       const response = await api.get(`/uploads/view/${filename}`, {
-        responseType: 'blob'
+        responseType: 'blob',
       });
 
       const contentType = response.headers['content-type'] || 'application/octet-stream';
@@ -203,7 +205,7 @@ export function RequestDetail({ requestId, visible, onClose, onRequestUpdate }: 
           <span>Заявка #{request.id}</span>
           {canEdit() && (
             <Button
-              type="text"
+              type='text'
               icon={editing ? <CloseOutlined /> : <EditOutlined />}
               onClick={() => setEditing(!editing)}
             >
@@ -212,35 +214,35 @@ export function RequestDetail({ requestId, visible, onClose, onRequestUpdate }: 
           )}
         </Space>
       }
-      placement="right"
+      placement='right'
       width={600}
       open={visible}
       onClose={onClose}
       loading={loading}
     >
-      <div className="request-detail">
+      <div className='request-detail'>
         {editing ? (
-          <Form form={form} layout="vertical">
-            <Form.Item name="title" label="Название" rules={[{ required: true }]}>
+          <Form form={form} layout='vertical'>
+            <Form.Item name='title' label='Название' rules={[{ required: true }]}>
               <Input />
             </Form.Item>
 
-            <Form.Item name="description" label="Описание">
+            <Form.Item name='description' label='Описание'>
               <TextArea rows={4} />
             </Form.Item>
 
-            <Form.Item name="priority" label="Приоритет">
+            <Form.Item name='priority' label='Приоритет'>
               <Select>
-                <Option value="low">Низкий</Option>
-                <Option value="medium">Средний</Option>
-                <Option value="high">Высокий</Option>
-                <Option value="critical">Критический</Option>
+                <Option value='low'>Низкий</Option>
+                <Option value='medium'>Средний</Option>
+                <Option value='high'>Высокий</Option>
+                <Option value='critical'>Критический</Option>
               </Select>
             </Form.Item>
 
-            <Form.Item name="assigneeId" label="Ответственный">
-              <Select placeholder="Выберите ответственного" allowClear>
-                {employees.map(emp => (
+            <Form.Item name='assigneeId' label='Ответственный'>
+              <Select placeholder='Выберите ответственного' allowClear>
+                {employees.map((emp) => (
                   <Option key={emp.id} value={emp.id}>
                     {emp.firstName} {emp.lastName}
                   </Option>
@@ -250,7 +252,7 @@ export function RequestDetail({ requestId, visible, onClose, onRequestUpdate }: 
 
             <Form.Item>
               <Space>
-                <Button type="primary" icon={<SaveOutlined />} onClick={handleSave}>
+                <Button type='primary' icon={<SaveOutlined />} onClick={handleSave}>
                   Сохранить
                 </Button>
                 <Button onClick={() => setEditing(false)}>
@@ -261,16 +263,16 @@ export function RequestDetail({ requestId, visible, onClose, onRequestUpdate }: 
           </Form>
         ) : (
           <>
-            <Card className="request-info">
+            <Card className='request-info'>
               <Title level={4}>{request.title}</Title>
 
-              <Space direction="vertical" style={{ width: '100%' }}>
+              <Space direction='vertical' style={{ width: '100%' }}>
                 <div>
                   <Text strong>Статус: </Text>
                   {canEdit() ? (
                     <StatusSelector
                       currentStatus={request.status}
-                      type="request"
+                      type='request'
                       onStatusChange={handleStatusChange}
                     />
                   ) : (
@@ -282,7 +284,7 @@ export function RequestDetail({ requestId, visible, onClose, onRequestUpdate }: 
 
                 <div>
                   <Text strong>Тип: </Text>
-                  <Tag color="purple">
+                  <Tag color='purple'>
                     {getRequestTypeText(request.type)}
                   </Tag>
                 </div>
@@ -337,7 +339,7 @@ export function RequestDetail({ requestId, visible, onClose, onRequestUpdate }: 
                           padding: '8px 12px',
                           backgroundColor: '#f0f0f0',
                           borderRadius: '6px',
-                          fontSize: '14px'
+                          fontSize: '14px',
                         }}>
                           <span style={{ flex: 1, marginRight: 8 }}>
                             📎 {attachment.originalName} ({formatFileSize(attachment.size)})
@@ -345,19 +347,19 @@ export function RequestDetail({ requestId, visible, onClose, onRequestUpdate }: 
                           <div style={{ display: 'flex', gap: 8 }}>
                             {isImage(attachment.mimetype) && (
                               <Button
-                                type="text"
-                                size="small"
+                                type='text'
+                                size='small'
                                 icon={<EyeOutlined />}
                                 onClick={() => handleView(attachment.filename)}
-                                title="Просмотр"
+                                title='Просмотр'
                               />
                             )}
                             <Button
-                              type="text"
-                              size="small"
+                              type='text'
+                              size='small'
                               icon={<DownloadOutlined />}
                               onClick={() => handleDownload(attachment.filename)}
-                              title="Скачать"
+                              title='Скачать'
                             />
                           </div>
                         </div>
@@ -371,7 +373,7 @@ export function RequestDetail({ requestId, visible, onClose, onRequestUpdate }: 
             <Divider>Комментарии</Divider>
 
             <Comments
-              type="request"
+              type='request'
               itemId={request.id}
             />
           </>

@@ -1,8 +1,10 @@
 import { useState, useEffect, useCallback } from 'react';
+
 import { Modal, Form, Input, Select, DatePicker, Button, message } from 'antd';
 import dayjs from 'dayjs';
-import { employeesAPI } from '../../services/employees.service';
+
 import departmentsService from '../../services/departments.service';
+import { employeesAPI } from '../../services/employees.service';
 import positionsService from '../../services/positions.service';
 import { useAuthStore } from '../../stores/auth.store';
 import type { Employee, UpdateEmployeeData, Manager } from '../../types/employee.types';
@@ -130,7 +132,7 @@ export function EditEmployeeModal({ visible, employee, onClose, onEmployeeUpdate
         if (updatedEmployee.data.user) {
           updateUser({
             email: updatedEmployee.data.user.email,
-            role: updatedEmployee.data.user.role
+            role: updatedEmployee.data.user.role,
           });
         }
       }
@@ -173,100 +175,100 @@ export function EditEmployeeModal({ visible, employee, onClose, onEmployeeUpdate
       open={visible}
       onCancel={handleCancel}
       footer={[
-        <Button key="cancel" onClick={handleCancel}>
+        <Button key='cancel' onClick={handleCancel}>
           Отмена
         </Button>,
         <Button
-          key="submit"
-          type="primary"
+          key='submit'
+          type='primary'
           loading={loading}
           onClick={() => form.submit()}
         >
           Сохранить
-        </Button>
+        </Button>,
       ]}
       width={600}
       destroyOnHidden={true}
     >
       <Form
         form={form}
-        layout="vertical"
+        layout='vertical'
         onFinish={handleSubmit}
-        size="large"
+        size='large'
       >
         <Form.Item
-          label="Email"
-          name="email"
+          label='Email'
+          name='email'
           rules={[
             { required: true, message: 'Email обязателен' },
-            { type: 'email', message: 'Неверный формат email' }
+            { type: 'email', message: 'Неверный формат email' },
           ]}
         >
-          <Input placeholder="Введите email" />
+          <Input placeholder='Введите email' />
         </Form.Item>
 
         <Form.Item
-          label="Имя"
-          name="firstName"
+          label='Имя'
+          name='firstName'
           rules={[{ required: true, message: 'Имя обязательно' }]}
         >
-          <Input placeholder="Введите имя" />
+          <Input placeholder='Введите имя' />
         </Form.Item>
 
         <Form.Item
-          label="Фамилия"
-          name="lastName"
+          label='Фамилия'
+          name='lastName'
           rules={[{ required: true, message: 'Фамилия обязательна' }]}
         >
-          <Input placeholder="Введите фамилию" />
+          <Input placeholder='Введите фамилию' />
         </Form.Item>
 
         <Form.Item
-          label="Отчество"
-          name="middleName"
+          label='Отчество'
+          name='middleName'
         >
-          <Input placeholder="Введите отчество" />
+          <Input placeholder='Введите отчество' />
         </Form.Item>
 
         <Form.Item
-          label="Дата рождения"
-          name="birthDate"
+          label='Дата рождения'
+          name='birthDate'
         >
           <DatePicker
             style={{ width: '100%' }}
-            placeholder="Выберите дату рождения"
-            format="DD.MM.YYYY"
+            placeholder='Выберите дату рождения'
+            format='DD.MM.YYYY'
           />
         </Form.Item>
 
         <Form.Item
-          label="Дата найма"
-          name="hireDate"
+          label='Дата найма'
+          name='hireDate'
         >
           <DatePicker
             style={{ width: '100%' }}
-            placeholder="Выберите дату найма"
-            format="DD.MM.YYYY"
+            placeholder='Выберите дату найма'
+            format='DD.MM.YYYY'
           />
         </Form.Item>
 
         <Form.Item
-          label="Телефон"
-          name="phone"
+          label='Телефон'
+          name='phone'
         >
-          <Input placeholder="Введите телефон" />
+          <Input placeholder='Введите телефон' />
         </Form.Item>
 
         <Form.Item
-          label="Отдел"
-          name="departmentId"
+          label='Отдел'
+          name='departmentId'
         >
           <Select
-            placeholder="Выберите отдел"
+            placeholder='Выберите отдел'
             allowClear
             onChange={handleDepartmentChange}
           >
-            {departments.map(dept => (
+            {departments.map((dept) => (
               <Option key={dept.id} value={dept.id}>
                 {dept.name}
               </Option>
@@ -275,15 +277,15 @@ export function EditEmployeeModal({ visible, employee, onClose, onEmployeeUpdate
         </Form.Item>
 
         <Form.Item
-          label="Должность"
-          name="positionId"
+          label='Должность'
+          name='positionId'
         >
           <Select
-            placeholder={selectedDepartmentId ? "Выберите должность" : "Сначала выберите отдел"}
+            placeholder={selectedDepartmentId ? 'Выберите должность' : 'Сначала выберите отдел'}
             allowClear
             disabled={!selectedDepartmentId}
           >
-            {positions.map(pos => (
+            {positions.map((pos) => (
               <Option key={pos.id} value={pos.id}>
                 {pos.name}
               </Option>
@@ -292,11 +294,11 @@ export function EditEmployeeModal({ visible, employee, onClose, onEmployeeUpdate
         </Form.Item>
 
         <Form.Item
-          label="Менеджер"
-          name="assignedManagerId"
+          label='Менеджер'
+          name='assignedManagerId'
         >
-          <Select placeholder="Выберите менеджера" allowClear>
-            {managers.map(manager => (
+          <Select placeholder='Выберите менеджера' allowClear>
+            {managers.map((manager) => (
               <Option key={manager.id} value={manager.id}>
                 {manager.firstName} {manager.lastName}
               </Option>
@@ -305,17 +307,17 @@ export function EditEmployeeModal({ visible, employee, onClose, onEmployeeUpdate
         </Form.Item>
 
         <Form.Item
-          label="Telegram ID"
-          name="tgID"
+          label='Telegram ID'
+          name='tgID'
         >
-          <Input placeholder="Введите Telegram ID" type="number" />
+          <Input placeholder='Введите Telegram ID' type='number' />
         </Form.Item>
 
         <Form.Item
-          label="Telegram Username"
-          name="tgUsername"
+          label='Telegram Username'
+          name='tgUsername'
         >
-          <Input placeholder="Введите Telegram Username" />
+          <Input placeholder='Введите Telegram Username' />
         </Form.Item>
       </Form>
     </Modal>

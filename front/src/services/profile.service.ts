@@ -1,10 +1,12 @@
 import type { AxiosResponse } from 'axios';
+
 import { api } from './auth.service';
-import type { 
-  UpdateProfileRequest, 
-  ChangePasswordRequest, 
+import type {
+  UpdateProfileRequest,
+  ChangePasswordRequest,
   ProfileResponse,
 } from '../types/auth.types';
+
 
 export const profileAPI = {
   getProfile: (): Promise<AxiosResponse<ProfileResponse>> =>

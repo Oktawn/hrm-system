@@ -1,13 +1,15 @@
 import { useState, useEffect, useCallback } from 'react';
+
+import { DownloadOutlined, EyeOutlined, ExclamationCircleOutlined, SaveOutlined, CloseOutlined, PlusOutlined, EditOutlined, DeleteOutlined, UserOutlined } from '@ant-design/icons';
+import { Button, Typography, message, Modal, Space, Input, List, Avatar } from 'antd';
+
+import { api } from '../../services/auth.service';
 import { commentsService, type IComment, type ICreateComment } from '../../services/comments.service';
 import { useAuthStore } from '../../stores/auth.store';
-import SimpleFileUpload from '../SimpleFileUpload/SimpleFileUpload';
-import { Button, Typography, message, Modal, Space, Input, List, Avatar } from 'antd';
-import { DownloadOutlined, EyeOutlined, ExclamationCircleOutlined, SaveOutlined, CloseOutlined, PlusOutlined, EditOutlined, DeleteOutlined, UserOutlined } from '@ant-design/icons';
 import './Comments.css';
 import type { FileAttachment } from '../../types/document.types';
-import { api } from '../../services/auth.service';
 import { UserRoleEnum } from '../../utils/status.utils';
+import SimpleFileUpload from '../SimpleFileUpload/SimpleFileUpload';
 
 const { Text } = Typography;
 
@@ -55,7 +57,7 @@ function Comments({ type, itemId, onCommentsUpdate }: CommentsProps) {
       const commentData: ICreateComment = {
         content: newComment,
         type,
-        ...(type === 'task' ? { taskId: itemId } : { requestId: itemId })
+        ...(type === 'task' ? { taskId: itemId } : { requestId: itemId }),
       };
 
       let createdComment;
@@ -84,8 +86,8 @@ function Comments({ type, itemId, onCommentsUpdate }: CommentsProps) {
 
     try {
       const updatedComment = await commentsService.updateComment(commentId, { content: editText });
-      setComments(comments.map(comment =>
-        comment.id === commentId ? updatedComment : comment
+      setComments(comments.map((comment) =>
+        comment.id === commentId ? updatedComment : comment,
       ));
       setEditingComment(null);
       setEditText('');
@@ -108,14 +110,14 @@ function Comments({ type, itemId, onCommentsUpdate }: CommentsProps) {
       onOk: async () => {
         try {
           await commentsService.deleteComment(commentId);
-          setComments(comments.filter(comment => comment.id !== commentId));
+          setComments(comments.filter((comment) => comment.id !== commentId));
           message.success('Комментарий удален');
           onCommentsUpdate?.();
         } catch (error) {
           console.error('Error deleting comment:', error);
           message.error('Не удалось удалить комментарий');
         }
-      }
+      },
     });
   };
 
@@ -140,7 +142,7 @@ function Comments({ type, itemId, onCommentsUpdate }: CommentsProps) {
   const handleDownload = async (filename: string) => {
     try {
       const response = await api.get(`/uploads/download/${filename}`, {
-        responseType: 'blob'
+        responseType: 'blob',
       });
 
       const contentType = response.headers['content-type'] || 'application/octet-stream';
@@ -163,7 +165,7 @@ function Comments({ type, itemId, onCommentsUpdate }: CommentsProps) {
   const handleView = async (filename: string) => {
     try {
       const response = await api.get(`/uploads/view/${filename}`, {
-        responseType: 'blob'
+        responseType: 'blob',
       });
 
       const contentType = response.headers['content-type'] || 'application/octet-stream';
@@ -210,7 +212,7 @@ function Comments({ type, itemId, onCommentsUpdate }: CommentsProps) {
                   <Text strong>
                     {`${comment.author?.firstName || 'Неизвестно'} ${comment.author?.lastName || ''}`}
                   </Text>
-                  <Text type="secondary" style={{ fontSize: '12px' }}>
+                  <Text type='secondary' style={{ fontSize: '12px' }}>
                     {new Date(comment.created_at).toLocaleString('ru-RU')}
                   </Text>
                 </Space>
@@ -226,17 +228,17 @@ function Comments({ type, itemId, onCommentsUpdate }: CommentsProps) {
                         autoSize={{ minRows: 2, maxRows: 6 }}
                       />
                       <div style={{ marginTop: 8 }}>
-                        <Space size="small">
+                        <Space size='small'>
                           <Button
-                            type="primary"
-                            size="small"
+                            type='primary'
+                            size='small'
                             icon={<SaveOutlined />}
                             onClick={() => handleEditComment(comment.id)}
                           >
                             Сохранить
                           </Button>
                           <Button
-                            size="small"
+                            size='small'
                             icon={<CloseOutlined />}
                             onClick={cancelEditing}
                           >
@@ -264,7 +266,7 @@ function Comments({ type, itemId, onCommentsUpdate }: CommentsProps) {
                                 padding: '4px 8px',
                                 backgroundColor: '#f5f5f5',
                                 borderRadius: '4px',
-                                fontSize: '12px'
+                                fontSize: '12px',
                               }}>
                                 <span style={{ flex: 1, marginRight: 8 }}>
                                   {attachment.originalName} ({formatFileSize(attachment.size)})
@@ -272,19 +274,19 @@ function Comments({ type, itemId, onCommentsUpdate }: CommentsProps) {
                                 <div style={{ display: 'flex', gap: 4 }}>
                                   {isImage(attachment.mimetype) && (
                                     <Button
-                                      type="text"
-                                      size="small"
+                                      type='text'
+                                      size='small'
                                       icon={<EyeOutlined />}
                                       onClick={() => handleView(attachment.filename)}
-                                      title="Просмотр"
+                                      title='Просмотр'
                                     />
                                   )}
                                   <Button
-                                    type="text"
-                                    size="small"
+                                    type='text'
+                                    size='small'
                                     icon={<DownloadOutlined />}
                                     onClick={() => handleDownload(attachment.filename)}
-                                    title="Скачать"
+                                    title='Скачать'
                                   />
                                 </div>
                               </div>
@@ -295,23 +297,23 @@ function Comments({ type, itemId, onCommentsUpdate }: CommentsProps) {
 
                       {canEditComment(comment) && (
                         <div style={{ marginTop: 8 }}>
-                          <Space size="small">
+                          <Space size='small'>
                             <Button
-                              type="text"
-                              size="small"
+                              type='text'
+                              size='small'
                               icon={<EditOutlined />}
                               onClick={() => startEditing(comment)}
-                              title="Редактировать"
+                              title='Редактировать'
                             >
                               Редактировать
                             </Button>
                             <Button
-                              type="text"
-                              size="small"
+                              type='text'
+                              size='small'
                               danger
                               icon={<DeleteOutlined />}
                               onClick={() => handleDeleteComment(comment.id)}
-                              title="Удалить"
+                              title='Удалить'
                             >
                               Удалить
                             </Button>
@@ -337,7 +339,7 @@ function Comments({ type, itemId, onCommentsUpdate }: CommentsProps) {
         <Input.TextArea
           value={newComment}
           onChange={(e) => setNewComment(e.target.value)}
-          placeholder="Добавить комментарий..."
+          placeholder='Добавить комментарий...'
           rows={3}
           autoSize={{ minRows: 2, maxRows: 6 }}
         />
@@ -348,12 +350,12 @@ function Comments({ type, itemId, onCommentsUpdate }: CommentsProps) {
             onFilesChange={setAttachments}
             maxFiles={3}
             maxSize={10 * 1024 * 1024}
-            accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt"
+            accept='.pdf,.doc,.docx,.jpg,.jpeg,.png,.txt'
           />
         </div>
 
         <Button
-          type="primary"
+          type='primary'
           icon={<PlusOutlined />}
           onClick={handleAddComment}
           disabled={!newComment.trim()}

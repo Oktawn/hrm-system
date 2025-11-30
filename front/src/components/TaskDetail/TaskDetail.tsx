@@ -1,4 +1,13 @@
 import { useState, useEffect, useCallback } from 'react';
+
+import {
+  UserOutlined,
+  CalendarOutlined,
+  ClockCircleOutlined,
+  EditOutlined,
+  SaveOutlined,
+  CloseOutlined,
+} from '@ant-design/icons';
 import {
   Drawer,
   Typography,
@@ -11,26 +20,19 @@ import {
   Input,
   Form,
   DatePicker,
-  message
+  message,
 } from 'antd';
-import {
-  UserOutlined,
-  CalendarOutlined,
-  ClockCircleOutlined,
-  EditOutlined,
-  SaveOutlined,
-  CloseOutlined
-} from '@ant-design/icons';
-import { useAuthStore } from '../../stores/auth.store';
-import tasksAPI, { type Task } from '../../services/tasks.service';
-import employeesAPI from '../../services/employees.service';
-import StatusSelector from '../StatusSelector/StatusSelector';
-import FileUpload from '../FileUpload/FileUpload';
-import { getPriorityColor, getPriorityText, TaskPriorityEnum } from '../../utils/status.utils';
 import dayjs from 'dayjs';
+
+import employeesAPI from '../../services/employees.service';
+import tasksAPI, { type Task } from '../../services/tasks.service';
+import { useAuthStore } from '../../stores/auth.store';
 import './TaskDetail.css';
 import type { Employee } from '../../types/employee.types';
+import { getPriorityColor, getPriorityText, TaskPriorityEnum } from '../../utils/status.utils';
 import Comments from '../Comments/Comments';
+import FileUpload from '../FileUpload/FileUpload';
+import StatusSelector from '../StatusSelector/StatusSelector';
 
 const { Title, Text } = Typography;
 const { TextArea } = Input;
@@ -67,7 +69,7 @@ export function TaskDetail({ taskId, visible, onClose, onTaskUpdate }: TaskDetai
         description: response.data.description,
         priority: response.data.priority,
         deadline: response.data.deadline ? dayjs(response.data.deadline) : null,
-        assignees: response.data.assignees.map(a => a.id)
+        assignees: response.data.assignees.map((a) => a.id),
       });
     } catch {
       message.error('Не удалось загрузить задачу');
@@ -115,7 +117,7 @@ export function TaskDetail({ taskId, visible, onClose, onTaskUpdate }: TaskDetai
         priority: values.priority,
         deadline: values.deadline ? values.deadline.toISOString() : undefined,
         assigneesId: values.assignees,
-        attachments: attachments.length > 0 ? attachments : undefined
+        attachments: attachments.length > 0 ? attachments : undefined,
       });
 
       await fetchTaskDetails();
@@ -131,7 +133,7 @@ export function TaskDetail({ taskId, visible, onClose, onTaskUpdate }: TaskDetai
   const canEdit = () => {
     if (!user || !task || !user.employeeId) return false;
     const isCreator = task.creator.id === user.employeeId;
-    const isAssignee = task.assignees.some(a => a.id === user.employeeId);
+    const isAssignee = task.assignees.some((a) => a.id === user.employeeId);
     const isManager = ['admin', 'hr', 'manager'].includes(user.role);
     return isCreator || isAssignee || isManager;
   };
@@ -145,7 +147,7 @@ export function TaskDetail({ taskId, visible, onClose, onTaskUpdate }: TaskDetai
           <span>Задача #{task.id}</span>
           {canEdit() && (
             <Button
-              type="text"
+              type='text'
               icon={editing ? <CloseOutlined /> : <EditOutlined />}
               onClick={() => setEditing(!editing)}
             >
@@ -154,26 +156,26 @@ export function TaskDetail({ taskId, visible, onClose, onTaskUpdate }: TaskDetai
           )}
         </Space>
       }
-      placement="right"
+      placement='right'
       width={600}
       open={visible}
       onClose={onClose}
       loading={loading}
     >
-      <div className="task-detail">
+      <div className='task-detail'>
         {editing ? (
-          <Form form={form} layout="vertical">
-            <Form.Item name="title" label="Название" rules={[{ required: true }]}>
+          <Form form={form} layout='vertical'>
+            <Form.Item name='title' label='Название' rules={[{ required: true }]}>
               <Input />
             </Form.Item>
 
-            <Form.Item name="description" label="Описание">
+            <Form.Item name='description' label='Описание'>
               <TextArea rows={4} />
             </Form.Item>
 
-            <Form.Item name="priority" label="Приоритет">
+            <Form.Item name='priority' label='Приоритет'>
               <Select>
-                {Object.values(TaskPriorityEnum).map(priority => (
+                {Object.values(TaskPriorityEnum).map((priority) => (
                   <Option key={priority} value={priority}>
                     {getPriorityText(priority)}
                   </Option>
@@ -181,13 +183,13 @@ export function TaskDetail({ taskId, visible, onClose, onTaskUpdate }: TaskDetai
               </Select>
             </Form.Item>
 
-            <Form.Item name="deadline" label="Дедлайн">
+            <Form.Item name='deadline' label='Дедлайн'>
               <DatePicker style={{ width: '100%' }} />
             </Form.Item>
 
-            <Form.Item name="assignees" label="Исполнители">
-              <Select mode="multiple" placeholder="Выберите исполнителей">
-                {employees.map(emp => (
+            <Form.Item name='assignees' label='Исполнители'>
+              <Select mode='multiple' placeholder='Выберите исполнителей'>
+                {employees.map((emp) => (
                   <Option key={emp.id} value={emp.id}>
                     {emp.firstName} {emp.lastName}
                   </Option>
@@ -209,7 +211,7 @@ export function TaskDetail({ taskId, visible, onClose, onTaskUpdate }: TaskDetai
 
             <Form.Item>
               <Space>
-                <Button type="primary" icon={<SaveOutlined />} onClick={handleSave}>
+                <Button type='primary' icon={<SaveOutlined />} onClick={handleSave}>
                   Сохранить
                 </Button>
                 <Button onClick={() => setEditing(false)}>
@@ -220,20 +222,20 @@ export function TaskDetail({ taskId, visible, onClose, onTaskUpdate }: TaskDetai
           </Form>
         ) : (
           <>
-            <Card className="task-info">
+            <Card className='task-info'>
               <Title level={4}>{task.title}</Title>
 
-              <Space direction="vertical" style={{ width: '100%' }}>
+              <Space direction='vertical' style={{ width: '100%' }}>
                 <div>
                   <Text strong>Статус: </Text>
                   {canEdit() ? (
                     <StatusSelector
                       currentStatus={task.status}
                       onStatusChange={handleStatusChange}
-                      type="task"
+                      type='task'
                     />
                   ) : (
-                    <Tag color="blue">{task.status}</Tag>
+                    <Tag color='blue'>{task.status}</Tag>
                   )}
                 </div>
 
@@ -252,7 +254,7 @@ export function TaskDetail({ taskId, visible, onClose, onTaskUpdate }: TaskDetai
                 <div>
                   <Text strong>Исполнители: </Text>
                   <Space wrap>
-                    {task.assignees.map(assignee => (
+                    {task.assignees.map((assignee) => (
                       <Tag key={assignee.id} icon={<UserOutlined />}>
                         {assignee.firstName} {assignee.lastName}
                       </Tag>
@@ -304,7 +306,7 @@ export function TaskDetail({ taskId, visible, onClose, onTaskUpdate }: TaskDetai
             <Divider>Комментарии</Divider>
 
             <Comments
-              type="task"
+              type='task'
               itemId={task.id}
             />
           </>

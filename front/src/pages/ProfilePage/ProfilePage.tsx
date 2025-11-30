@@ -1,4 +1,13 @@
 import { useState, useEffect } from 'react';
+
+import {
+  UserOutlined,
+  EditOutlined,
+  SaveOutlined,
+  CloseOutlined,
+  SettingOutlined,
+  LockOutlined,
+} from '@ant-design/icons';
 import {
   Card,
   Form,
@@ -11,18 +20,11 @@ import {
   Divider,
   message,
   Row,
-  Col
+  Col,
 } from 'antd';
-import {
-  UserOutlined,
-  EditOutlined,
-  SaveOutlined,
-  CloseOutlined,
-  SettingOutlined,
-  LockOutlined
-} from '@ant-design/icons';
-import { useAuthStore } from '../../stores/auth.store';
+
 import profileAPI from '../../services/profile.service';
+import { useAuthStore } from '../../stores/auth.store';
 import type { UpdateProfileRequest, ChangePasswordRequest } from '../../types/auth.types';
 import './ProfilePage.css';
 
@@ -48,7 +50,7 @@ export function ProfilePage() {
           email: profile.email || '',
           phone: profile.phone || '',
           position: profile.position || '',
-          department: profile.department || ''
+          department: profile.department || '',
         });
       } catch (error: any) {
         message.error(error.response?.data?.message || 'Ошибка загрузки профиля');
@@ -90,30 +92,30 @@ export function ProfilePage() {
 
 
   const ProfileInfo = () => (
-    <Card className="profile-card">
-      <div className="profile-header">
-        <Space size="large" align="start">
-          <div className="avatar-section">
+    <Card className='profile-card'>
+      <div className='profile-header'>
+        <Space size='large' align='start'>
+          <div className='avatar-section'>
             <Avatar
               size={100}
               icon={<UserOutlined />}
-              className="profile-avatar"
+              className='profile-avatar'
             />
           </div>
 
-          <div className="profile-info">
+          <div className='profile-info'>
             <Title level={3}>
               {user?.firstName} {user?.lastName}
             </Title>
             <br />
-            <Text type="secondary">
+            <Text type='secondary'>
               {user?.email}
             </Text>
           </div>
         </Space>
 
         <Button
-          type="primary"
+          type='primary'
           icon={isEditing ? <CloseOutlined /> : <EditOutlined />}
           onClick={() => setIsEditing(!isEditing)}
         >
@@ -125,27 +127,27 @@ export function ProfilePage() {
 
       <Form
         form={profileForm}
-        layout="vertical"
+        layout='vertical'
         onFinish={handleProfileUpdate}
         disabled={!isEditing || loading}
       >
         <Row gutter={16}>
           <Col span={12}>
             <Form.Item
-              label="Имя"
-              name="firstName"
+              label='Имя'
+              name='firstName'
               rules={[{ required: true, message: 'Введите имя' }]}
             >
-              <Input placeholder="Введите имя" />
+              <Input placeholder='Введите имя' />
             </Form.Item>
           </Col>
           <Col span={12}>
             <Form.Item
-              label="Фамилия"
-              name="lastName"
+              label='Фамилия'
+              name='lastName'
               rules={[{ required: true, message: 'Введите фамилию' }]}
             >
-              <Input placeholder="Введите фамилию" />
+              <Input placeholder='Введите фамилию' />
             </Form.Item>
           </Col>
         </Row>
@@ -153,22 +155,22 @@ export function ProfilePage() {
         <Row gutter={16}>
           <Col span={12}>
             <Form.Item
-              label="Email"
-              name="email"
+              label='Email'
+              name='email'
               rules={[
                 { required: true, message: 'Введите email' },
-                { type: 'email', message: 'Введите корректный email' }
+                { type: 'email', message: 'Введите корректный email' },
               ]}
             >
-              <Input placeholder="Введите email" />
+              <Input placeholder='Введите email' />
             </Form.Item>
           </Col>
           <Col span={12}>
             <Form.Item
-              label="Телефон"
-              name="phone"
+              label='Телефон'
+              name='phone'
             >
-              <Input placeholder="Введите номер телефона" />
+              <Input placeholder='Введите номер телефона' />
             </Form.Item>
           </Col>
         </Row>
@@ -176,18 +178,18 @@ export function ProfilePage() {
         <Row gutter={16}>
           <Col span={12}>
             <Form.Item
-              label="Должность"
-              name="position"
+              label='Должность'
+              name='position'
             >
-              <Input placeholder="Должность" disabled />
+              <Input placeholder='Должность' disabled />
             </Form.Item>
           </Col>
           <Col span={12}>
             <Form.Item
-              label="Отдел"
-              name="department"
+              label='Отдел'
+              name='department'
             >
-              <Input placeholder="Отдел" disabled />
+              <Input placeholder='Отдел' disabled />
             </Form.Item>
           </Col>
         </Row>
@@ -195,8 +197,8 @@ export function ProfilePage() {
         {isEditing && (
           <Form.Item>
             <Button
-              type="primary"
-              htmlType="submit"
+              type='primary'
+              htmlType='submit'
               loading={loading}
               icon={<SaveOutlined />}
             >
@@ -209,34 +211,34 @@ export function ProfilePage() {
   );
 
   const SecuritySettings = () => (
-    <Card title="Безопасность" className="security-card">
+    <Card title='Безопасность' className='security-card'>
       <Form
         form={passwordForm}
-        layout="vertical"
+        layout='vertical'
         onFinish={handlePasswordChange}
       >
         <Form.Item
-          label="Текущий пароль"
-          name="currentPassword"
+          label='Текущий пароль'
+          name='currentPassword'
           rules={[{ required: true, message: 'Введите текущий пароль' }]}
         >
-          <Input.Password placeholder="Введите текущий пароль" />
+          <Input.Password placeholder='Введите текущий пароль' />
         </Form.Item>
 
         <Form.Item
-          label="Новый пароль"
-          name="newPassword"
+          label='Новый пароль'
+          name='newPassword'
           rules={[
             { required: true, message: 'Введите новый пароль' },
-            { min: 6, message: 'Пароль должен содержать минимум 6 символов' }
+            { min: 6, message: 'Пароль должен содержать минимум 6 символов' },
           ]}
         >
-          <Input.Password placeholder="Введите новый пароль" />
+          <Input.Password placeholder='Введите новый пароль' />
         </Form.Item>
 
         <Form.Item
-          label="Подтвердите новый пароль"
-          name="confirmPassword"
+          label='Подтвердите новый пароль'
+          name='confirmPassword'
           dependencies={['newPassword']}
           rules={[
             { required: true, message: 'Подтвердите новый пароль' },
@@ -250,13 +252,13 @@ export function ProfilePage() {
             }),
           ]}
         >
-          <Input.Password placeholder="Подтвердите новый пароль" />
+          <Input.Password placeholder='Подтвердите новый пароль' />
         </Form.Item>
 
         <Form.Item>
           <Button
-            type="primary"
-            htmlType="submit"
+            type='primary'
+            htmlType='submit'
             loading={loading}
             icon={<LockOutlined />}
           >
@@ -276,7 +278,7 @@ export function ProfilePage() {
           Личная информация
         </span>
       ),
-      children: <ProfileInfo />
+      children: <ProfileInfo />,
     },
     {
       key: 'settings',
@@ -286,19 +288,19 @@ export function ProfilePage() {
           Настройки
         </span>
       ),
-      children: <SecuritySettings />
-    }
+      children: <SecuritySettings />,
+    },
   ];
 
   return (
-    <div className="profile-page">
-      <div className="profile-header-section">
+    <div className='profile-page'>
+      <div className='profile-header-section'>
         <Title level={2}>Профиль пользователя</Title>
       </div>
 
       <Tabs
-        defaultActiveKey="profile"
-        className="profile-tabs"
+        defaultActiveKey='profile'
+        className='profile-tabs'
         items={tabItems}
       />
     </div>

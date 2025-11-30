@@ -1,5 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
+
 import { useLocation } from 'react-router-dom';
+
 import { useNavigationStore } from '../../stores/navigation.store';
 
 interface NavigationTrackerProps {

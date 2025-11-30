@@ -1,4 +1,5 @@
 import type { AxiosResponse } from 'axios';
+
 import { api } from './auth.service';
 import type {
   CreateEmployeeData,
@@ -6,8 +7,9 @@ import type {
   EmployeesResponse,
   EmployeeStats,
   Manager,
-  UpdateEmployeeData
+  UpdateEmployeeData,
 } from '../types/employee.types';
+
 
 
 
@@ -43,7 +45,7 @@ export const employeesAPI = {
     api.get('/employees/managers'),
 
   getEmployeeStats: (): Promise<EmployeeStats> =>
-    api.get('/employees/stats').then(res => res.data.data),
+    api.get('/employees/stats').then((res) => res.data.data),
 };
 
 export default employeesAPI;

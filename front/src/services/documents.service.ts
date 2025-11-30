@@ -1,16 +1,12 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { api } from "./auth.service";
-import type {
-  CreateDocumentData,
-  DocumentFilter,
-  UpdateDocumentData, Document
-} from "../types/document.types";
+import { api } from './auth.service';
+import type { CreateDocumentData, Document, DocumentFilter, UpdateDocumentData } from '../types/document.types';
+
 
 class DocumentsService {
   async getAll(filter: DocumentFilter = {}): Promise<{
     success: boolean;
     data: Document[];
-    meta?: { page: number; limit: number; total: number; totalPages: number; };
+    meta?: { page: number; limit: number; total: number; totalPages: number };
   }> {
     const params = new URLSearchParams();
     Object.entries(filter).forEach(([key, value]) => {
@@ -48,12 +44,20 @@ class DocumentsService {
     return response.data;
   }
 
-  async regenerate(id: number, templateData?: Record<string, any>): Promise<{ success: boolean; data: Document; message?: string }> {
-    const response = await api.post(`/documents/${id}/regenerate`, { templateData });
+  async regenerate(
+    id: number,
+    templateData?: Record<string, any>,
+  ): Promise<{ success: boolean; data: Document; message?: string }> {
+    const response = await api.post(`/documents/${id}/regenerate`, {
+      templateData,
+    });
     return response.data;
   }
 
-  async update(id: number, documentData: UpdateDocumentData): Promise<{ success: boolean; data: Document; message?: string }> {
+  async update(
+    id: number,
+    documentData: UpdateDocumentData,
+  ): Promise<{ success: boolean; data: Document; message?: string }> {
     const response = await api.put(`/documents/${id}`, documentData);
     return response.data;
   }
@@ -69,7 +73,9 @@ class DocumentsService {
   }
 
   async reject(id: number, rejectionReason: string): Promise<{ success: boolean; data: Document; message?: string }> {
-    const response = await api.patch(`/documents/${id}/reject`, { rejectionReason });
+    const response = await api.patch(`/documents/${id}/reject`, {
+      rejectionReason,
+    });
     return response.data;
   }
 

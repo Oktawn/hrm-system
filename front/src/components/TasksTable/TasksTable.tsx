@@ -1,8 +1,9 @@
 import { useState, Fragment } from 'react';
+
 import tasksService, { type Task } from '../../services/tasks.service';
-import StatusSelector from '../StatusSelector/StatusSelector';
 import { useAuthStore } from '../../stores/auth.store';
 import { getPriorityCSSColor, getPriorityText } from '../../utils/status.utils';
+import StatusSelector from '../StatusSelector/StatusSelector';
 import './TasksTable.css';
 
 interface TasksTableProps {
@@ -19,7 +20,7 @@ function TasksTable({ tasks, onTaskUpdate }: TasksTableProps) {
     if (!currentUser || !currentUser.employeeId) return false;
 
     const isCreator = task.creator.id === currentUser.employeeId;
-    const isAssignee = task.assignees.some(assignee => assignee.id === currentUser.employeeId);
+    const isAssignee = task.assignees.some((assignee) => assignee.id === currentUser.employeeId);
     const isManager = currentUser.role === 'admin' || currentUser.role === 'hr' || currentUser.role === 'manager';
 
     return isCreator || isAssignee || isManager;
@@ -50,9 +51,9 @@ function TasksTable({ tasks, onTaskUpdate }: TasksTableProps) {
   };
 
   return (
-    <div className="tasks-table">
-      <div className="table-container">
-        <table className="table">
+    <div className='tasks-table'>
+      <div className='table-container'>
+        <table className='table'>
           <thead>
             <tr>
               <th>ID</th>
@@ -66,56 +67,56 @@ function TasksTable({ tasks, onTaskUpdate }: TasksTableProps) {
             </tr>
           </thead>
           <tbody>
-            {tasks.map(task => (
+            {tasks.map((task) => (
               <Fragment key={task.id}>
-                <tr className="task-row">
+                <tr className='task-row'>
                   <td>{task.id}</td>
                   <td>
-                    <div className="task-title-cell">
+                    <div className='task-title-cell'>
                       <button
-                        className="expand-button"
+                        className='expand-button'
                         onClick={() => toggleRowExpansion(task.id)}
                       >
                         {expandedRows.has(task.id) ? '▼' : '▶'}
                       </button>
-                      <span className="task-title">{task.title}</span>
+                      <span className='task-title'>{task.title}</span>
                     </div>
                   </td>
                   <td>
                     <StatusSelector
                       currentStatus={task.status}
-                      type="task"
+                      type='task'
                       onStatusChange={(newStatus) => handleStatusChange(task.id, newStatus)}
                       disabled={!canChangeStatus(task)}
                     />
                   </td>
                   <td>
                     <span
-                      className="priority-badge"
+                      className='priority-badge'
                       style={{ backgroundColor: getPriorityCSSColor(task.priority) }}
                     >
                       {getPriorityText(task.priority)}
                     </span>
                   </td>
                   <td>
-                    <div className="user-info">
+                    <div className='user-info'>
                       {task.creator.firstName} {task.creator.lastName}
                     </div>
                   </td>
                   <td>
-                    <div className="assignees-list">
+                    <div className='assignees-list'>
                       {task.assignees.length > 0 ? (
                         task.assignees.slice(0, 2).map((assignee, index) => (
-                          <span key={assignee.id} className="assignee-name">
+                          <span key={assignee.id} className='assignee-name'>
                             {assignee.firstName} {assignee.lastName}
                             {index < Math.min(task.assignees.length, 2) - 1 && ', '}
                           </span>
                         ))
                       ) : (
-                        <span className="no-assignees">Не назначено</span>
+                        <span className='no-assignees'>Не назначено</span>
                       )}
                       {task.assignees.length > 2 && (
-                        <span className="more-assignees">
+                        <span className='more-assignees'>
                           +{task.assignees.length - 2} еще
                         </span>
                       )}
@@ -127,33 +128,33 @@ function TasksTable({ tasks, onTaskUpdate }: TasksTableProps) {
                         {formatDate(task.deadline)}
                       </span>
                     ) : (
-                      <span className="no-deadline">Не указан</span>
+                      <span className='no-deadline'>Не указан</span>
                     )}
                   </td>
                 </tr>
 
                 {expandedRows.has(task.id) && (
-                  <tr className="expanded-row">
+                  <tr className='expanded-row'>
                     <td colSpan={8}>
-                      <div className="task-details">
-                        <div className="task-description">
+                      <div className='task-details'>
+                        <div className='task-description'>
                           <h4>Описание:</h4>
                           <p>{task.description || 'Описание отсутствует'}</p>
                         </div>
 
-                        <div className="task-meta">
-                          <div className="meta-item">
+                        <div className='task-meta'>
+                          <div className='meta-item'>
                             <strong>Создано:</strong> {formatDate(task.createdAt)}
                           </div>
-                          <div className="meta-item">
+                          <div className='meta-item'>
                             <strong>Обновлено:</strong> {formatDate(task.updatedAt)}
                           </div>
                           {task.assignees.length > 2 && (
-                            <div className="meta-item">
+                            <div className='meta-item'>
                               <strong>Все исполнители:</strong>
-                              <div className="all-assignees">
-                                {task.assignees.map(assignee => (
-                                  <span key={assignee.id} className="assignee-full">
+                              <div className='all-assignees'>
+                                {task.assignees.map((assignee) => (
+                                  <span key={assignee.id} className='assignee-full'>
                                     {assignee.firstName} {assignee.lastName}
                                   </span>
                                 ))}
@@ -171,7 +172,7 @@ function TasksTable({ tasks, onTaskUpdate }: TasksTableProps) {
         </table>
 
         {tasks.length === 0 && (
-          <div className="empty-state">
+          <div className='empty-state'>
             <p>Задачи не найдены</p>
           </div>
         )}

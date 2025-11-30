@@ -1,14 +1,17 @@
 import { useCallback, useEffect, useState, useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Layout, Typography, Card, Table, Tag, Space, Button, Input, Select } from 'antd';
+
 import { PlusOutlined, SearchOutlined, EyeOutlined } from '@ant-design/icons';
+import { Layout, Typography, Card, Table, Tag, Space, Button, Input, Select } from 'antd';
 import { debounce } from 'lodash';
-import { useAuthStore } from '../../stores/auth.store';
-import requestsAPI from '../../services/requests.service';
-import employeesAPI from '../../services/employees.service';
-import type { Request, RequestFilter } from '../../types/request.types';
-import RequestDetail from '../../components/RequestDetail/RequestDetail';
+import { useSearchParams } from 'react-router-dom';
+
 import CreateRequestModal from '../../components/CreateRequestModal/CreateRequestModal';
+import RequestDetail from '../../components/RequestDetail/RequestDetail';
+import employeesAPI from '../../services/employees.service';
+import requestsAPI from '../../services/requests.service';
+import { useAuthStore } from '../../stores/auth.store';
+import type { Employee } from '../../types/employee.types';
+import type { Request, RequestFilter } from '../../types/request.types';
 import {
   getRequestStatusColor,
   getRequestStatusText,
@@ -17,9 +20,8 @@ import {
   getRequestTypeText,
   RequestTypeEnum,
   RequestStatusEnum,
-  TaskPriorityEnum
+  TaskPriorityEnum,
 } from '../../utils/status.utils';
-import type { Employee } from '../../types/employee.types';
 
 const { Content } = Layout;
 const { Title } = Typography;
@@ -63,21 +65,21 @@ export function RequestsPage() {
         let filteredRequests = [...(response.data || [])];
 
         if (currentFilter.title) {
-          filteredRequests = filteredRequests.filter(req =>
-            req.title.toLowerCase().includes(currentFilter.title!.toLowerCase())
+          filteredRequests = filteredRequests.filter((req) =>
+            req.title.toLowerCase().includes(currentFilter.title!.toLowerCase()),
           );
         }
         if (currentFilter.creatorId) {
-          filteredRequests = filteredRequests.filter(req => req.creator?.id === currentFilter.creatorId);
+          filteredRequests = filteredRequests.filter((req) => req.creator?.id === currentFilter.creatorId);
         }
         if (currentFilter.status) {
-          filteredRequests = filteredRequests.filter(req => req.status === currentFilter.status);
+          filteredRequests = filteredRequests.filter((req) => req.status === currentFilter.status);
         }
         if (currentFilter.type) {
-          filteredRequests = filteredRequests.filter(req => req.type === currentFilter.type);
+          filteredRequests = filteredRequests.filter((req) => req.type === currentFilter.type);
         }
         if (currentFilter.priority) {
-          filteredRequests = filteredRequests.filter(req => req.priority === currentFilter.priority);
+          filteredRequests = filteredRequests.filter((req) => req.priority === currentFilter.priority);
         }
 
         const sortedRequests = [...filteredRequests];
@@ -107,7 +109,7 @@ export function RequestsPage() {
         }
 
         setRequests(sortedRequests);
-        setPagination(prev => ({
+        setPagination((prev) => ({
           ...prev,
           total: sortedRequests.length,
           current: 1,
@@ -145,12 +147,12 @@ export function RequestsPage() {
 
   const debouncedSearch = useMemo(
     () => debounce((searchValue: string) => {
-      setFilter(prev => ({
+      setFilter((prev) => ({
         ...prev,
-        title: searchValue.trim() || undefined
+        title: searchValue.trim() || undefined,
       }));
     }, 500),
-    []
+    [],
   );
 
   useEffect(() => {
@@ -281,10 +283,10 @@ export function RequestsPage() {
       render: (_: any, record: Request) => (
         <Space>
           <Button
-            type="text"
+            type='text'
             icon={<EyeOutlined />}
             onClick={() => handleRequestClick(record.id)}
-            title="Посмотреть детали"
+            title='Посмотреть детали'
           />
         </Space>
       ),
@@ -300,7 +302,7 @@ export function RequestsPage() {
               {isEmployee ? 'Мои заявки' : 'Заявки'}
             </Title>
             <Button
-              type="primary"
+              type='primary'
               icon={<PlusOutlined />}
               onClick={() => setCreateRequestModalVisible(true)}
             >
@@ -310,7 +312,7 @@ export function RequestsPage() {
 
           <Space style={{ marginBottom: '16px', flexWrap: 'wrap' }}>
             <Input
-              placeholder="Поиск по названию"
+              placeholder='Поиск по названию'
               prefix={<SearchOutlined />}
               style={{ width: 200 }}
               value={searchText}
@@ -318,11 +320,11 @@ export function RequestsPage() {
             />
             {isManager && (
               <Select
-                placeholder="Сотрудник"
+                placeholder='Сотрудник'
                 style={{ width: 200 }}
                 allowClear
                 showSearch
-                optionFilterProp="children"
+                optionFilterProp='children'
                 filterOption={(input, option) =>
                   (option?.children?.toString().toLowerCase() ?? '').includes(input.toLowerCase())
                 }
@@ -331,7 +333,7 @@ export function RequestsPage() {
                   setFilter({ ...filter, creatorId: value });
                 }}
               >
-                {employees.map(emp => (
+                {employees.map((emp) => (
                   <Option key={emp.id} value={emp.id}>
                     {emp.firstName} {emp.lastName}
                   </Option>
@@ -339,39 +341,39 @@ export function RequestsPage() {
               </Select>
             )}
             <Select
-              placeholder="Тип заявки"
+              placeholder='Тип заявки'
               style={{ width: 180 }}
               allowClear
               value={filter.type}
               onChange={(value) => setFilter({ ...filter, type: value })}
             >
-              {Object.values(RequestTypeEnum).map(type => (
+              {Object.values(RequestTypeEnum).map((type) => (
                 <Option key={type} value={type}>
                   {getRequestTypeText(type)}
                 </Option>
               ))}
             </Select>
             <Select
-              placeholder="Статус"
+              placeholder='Статус'
               style={{ width: 150 }}
               allowClear
               value={filter.status}
               onChange={(value) => setFilter({ ...filter, status: value })}
             >
-              {Object.values(RequestStatusEnum).map(status => (
+              {Object.values(RequestStatusEnum).map((status) => (
                 <Option key={status} value={status}>
                   {getRequestStatusText(status)}
                 </Option>
               ))}
             </Select>
             <Select
-              placeholder="Приоритет"
+              placeholder='Приоритет'
               style={{ width: 150 }}
               allowClear
               value={filter.priority}
               onChange={(value) => setFilter({ ...filter, priority: value })}
             >
-              {Object.values(TaskPriorityEnum).map(priority => (
+              {Object.values(TaskPriorityEnum).map((priority) => (
                 <Option key={priority} value={priority}>
                   {getPriorityText(priority)}
                 </Option>
@@ -385,11 +387,11 @@ export function RequestsPage() {
             columns={columns}
             dataSource={requests}
             loading={loading}
-            rowKey="id"
+            rowKey='id'
             onChange={handleTableChange}
             onRow={(record) => ({
               onClick: () => handleRequestClick(record.id),
-              style: { cursor: 'pointer' }
+              style: { cursor: 'pointer' },
             })}
             pagination={{
               current: pagination.current,

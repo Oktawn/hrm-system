@@ -1,4 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
+
+import {
+  DownloadOutlined,
+  ReloadOutlined,
+  BarChartOutlined,
+} from '@ant-design/icons';
 import {
   Layout,
   Typography,
@@ -11,17 +17,13 @@ import {
   Col,
   Statistic,
   message,
-  Spin
+  Spin,
 } from 'antd';
-import {
-  DownloadOutlined,
-  ReloadOutlined,
-  BarChartOutlined
-} from '@ant-design/icons';
-import dayjs from 'dayjs';
 import type { ColumnsType } from 'antd/es/table';
-import { useAuthStore } from '../../stores/auth.store';
+import dayjs from 'dayjs';
+
 import { statisticsService } from '../../services/statistics.service';
+import { useAuthStore } from '../../stores/auth.store';
 import type { TaskStatistics, TaskStatisticsFilter } from '../../types/statistics.types';
 
 const { Content } = Layout;
@@ -45,10 +47,10 @@ export function TaskStatisticsPage() {
       setLoading(true);
       const [statsResponse, totalStatsResponse] = await Promise.allSettled([
         statisticsService.getStatistics(filter),
-        statisticsService.getTotalStatistics(filter)
+        statisticsService.getTotalStatistics(filter),
       ]);
-      setStatistics(statsResponse.status === "fulfilled" ? statsResponse.value.data : []);
-      setTotalStats(totalStatsResponse.status === "fulfilled" ? totalStatsResponse.value.data : null);
+      setStatistics(statsResponse.status === 'fulfilled' ? statsResponse.value.data : []);
+      setTotalStats(totalStatsResponse.status === 'fulfilled' ? totalStatsResponse.value.data : null);
     } catch (error) {
       console.error('Error fetching statistics:', error);
       message.error('Ошибка при загрузке статистики');
@@ -73,13 +75,13 @@ export function TaskStatisticsPage() {
 
   const handleDateRangeChange = (dates: any) => {
     if (dates && dates.length === 2) {
-      setFilter(prev => ({
+      setFilter((prev) => ({
         ...prev,
         dateFrom: dates[0].format('YYYY-MM-DD'),
-        dateTo: dates[1].format('YYYY-MM-DD')
+        dateTo: dates[1].format('YYYY-MM-DD'),
       }));
     } else {
-      setFilter(prev => {
+      setFilter((prev) => {
         const { ...rest } = prev;
         return rest;
       });
@@ -152,7 +154,7 @@ export function TaskStatisticsPage() {
       width: 120,
       align: 'center',
       sorter: (a, b) => a.doneCount - b.doneCount,
-      render: (value) => <span style={{ color: '#52c41a', fontWeight: 'bold' }}>{value}</span>
+      render: (value) => <span style={{ color: '#52c41a', fontWeight: 'bold' }}>{value}</span>,
     },
     {
       title: 'Отменено',
@@ -169,7 +171,7 @@ export function TaskStatisticsPage() {
       width: 120,
       align: 'center',
       sorter: (a, b) => a.totalTasks - b.totalTasks,
-      render: (value) => <strong>{value}</strong>
+      render: (value) => <strong>{value}</strong>,
     },
     {
       title: 'Просрочено',
@@ -178,7 +180,7 @@ export function TaskStatisticsPage() {
       width: 120,
       align: 'center',
       sorter: (a, b) => a.overdueTasks - b.overdueTasks,
-      render: (value) => value > 0 ? <span style={{ color: '#ff4d4f', fontWeight: 'bold' }}>{value}</span> : value
+      render: (value) => value > 0 ? <span style={{ color: '#ff4d4f', fontWeight: 'bold' }}>{value}</span> : value,
     },
     {
       title: 'Выполнение (%)',
@@ -193,7 +195,7 @@ export function TaskStatisticsPage() {
         else if (value < 80) color = '#faad14'; // желтый
 
         return <strong style={{ color }}>{value}%</strong>;
-      }
+      },
     },
   ];
 
@@ -225,7 +227,7 @@ export function TaskStatisticsPage() {
             <Col span={6}>
               <Card>
                 <Statistic
-                  title="Всего сотрудников"
+                  title='Всего сотрудников'
                   value={statistics.length}
                   valueStyle={{ color: '#1890ff' }}
                 />
@@ -234,7 +236,7 @@ export function TaskStatisticsPage() {
             <Col span={6}>
               <Card>
                 <Statistic
-                  title="Всего задач"
+                  title='Всего задач'
                   value={totalStats?.totalTasks || 0}
                   valueStyle={{ color: '#722ed1' }}
                 />
@@ -243,7 +245,7 @@ export function TaskStatisticsPage() {
             <Col span={6}>
               <Card>
                 <Statistic
-                  title="Выполнено задач"
+                  title='Выполнено задач'
                   value={totalStats?.doneCount || 0}
                   valueStyle={{ color: '#52c41a' }}
                 />
@@ -252,9 +254,9 @@ export function TaskStatisticsPage() {
             <Col span={6}>
               <Card>
                 <Statistic
-                  title="Общий % выполнения"
+                  title='Общий % выполнения'
                   value={overallCompletionRate}
-                  suffix="%"
+                  suffix='%'
                   valueStyle={{ color: overallCompletionRate >= 80 ? '#52c41a' : overallCompletionRate >= 50 ? '#faad14' : '#ff4d4f' }}
                 />
               </Card>
@@ -262,7 +264,7 @@ export function TaskStatisticsPage() {
           </Row>
 
           {/* Фильтры */}
-          <Card title="Фильтры" style={{ marginBottom: '24px' }}>
+          <Card title='Фильтры' style={{ marginBottom: '24px' }}>
             <Row gutter={16}>
               <Col span={8}>
                 <RangePicker
@@ -281,7 +283,7 @@ export function TaskStatisticsPage() {
                     Сбросить фильтры
                   </Button>
                   <Button
-                    type="primary"
+                    type='primary'
                     icon={<DownloadOutlined />}
                     onClick={handleExportToExcel}
                     loading={exporting}
@@ -294,12 +296,12 @@ export function TaskStatisticsPage() {
           </Card>
 
           {/* Таблица статистики */}
-          <Card title="Детальная статистика">
+          <Card title='Детальная статистика'>
             <Spin spinning={loading}>
               <Table
                 columns={columns}
                 dataSource={statistics}
-                rowKey="employeeId"
+                rowKey='employeeId'
                 pagination={{
                   pageSize: 20,
                   showSizeChanger: true,
@@ -308,7 +310,7 @@ export function TaskStatisticsPage() {
                     `${range[0]}-${range[1]} из ${total} сотрудников`,
                 }}
                 scroll={{ x: 1400 }}
-                size="small"
+                size='small'
               />
             </Spin>
           </Card>

@@ -1,5 +1,6 @@
 import axios from 'axios';
 import type { AxiosResponse } from 'axios';
+
 import type { LoginRequest, LoginResponse } from '../types/auth.types';
 
 const API_BASE_URL = import.meta.env.VITE_API_HOST_URL;
@@ -46,7 +47,7 @@ api.interceptors.response.use(
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 
 export const authAPI = {

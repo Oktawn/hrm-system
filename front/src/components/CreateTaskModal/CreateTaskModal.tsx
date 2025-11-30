@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+
 import {
   Modal,
   Form,
@@ -9,12 +10,14 @@ import {
   message,
   Space,
 } from 'antd';
-import { useAuthStore } from '../../stores/auth.store';
-import tasksAPI, { type CreateTaskData } from '../../services/tasks.service';
-import employeesAPI from '../../services/employees.service';
-import SimpleFileUpload from '../SimpleFileUpload/SimpleFileUpload';
 import dayjs from 'dayjs';
+
+import employeesAPI from '../../services/employees.service';
+import tasksAPI, { type CreateTaskData } from '../../services/tasks.service';
+import { useAuthStore } from '../../stores/auth.store';
 import type { Employee } from '../../types/employee.types';
+import SimpleFileUpload from '../SimpleFileUpload/SimpleFileUpload';
+
 
 const { TextArea } = Input;
 const { Option } = Select;
@@ -61,7 +64,7 @@ export function CreateTaskModal({ visible, onClose, onTaskCreated }: CreateTaskM
         priority: values.priority || 'medium',
         deadline: values.deadline ? values.deadline.toISOString() : undefined,
         assigneesId: values.assigneesId || [],
-        creatorId: user?.id || ''
+        creatorId: user?.id || '',
       };
 
       if (attachments.length > 0) {
@@ -94,94 +97,94 @@ export function CreateTaskModal({ visible, onClose, onTaskCreated }: CreateTaskM
 
   return (
     <Modal
-      title="Создать задачу"
+      title='Создать задачу'
       open={visible}
       onCancel={handleCancel}
       footer={[
-        <Button key="cancel" onClick={handleCancel}>
+        <Button key='cancel' onClick={handleCancel}>
           Отмена
         </Button>,
         <Button
-          key="submit"
-          type="primary"
+          key='submit'
+          type='primary'
           loading={loading}
           onClick={handleSubmit}
         >
           Создать задачу
-        </Button>
+        </Button>,
       ]}
       width={600}
       destroyOnHidden={true}
     >
       <Form
         form={form}
-        layout="vertical"
+        layout='vertical'
         preserve={false}
       >
         <Form.Item
-          name="title"
-          label="Название задачи"
+          name='title'
+          label='Название задачи'
           rules={[
             { required: true, message: 'Пожалуйста, введите название задачи' },
-            { min: 3, message: 'Название должно содержать минимум 3 символа' }
+            { min: 3, message: 'Название должно содержать минимум 3 символа' },
           ]}
         >
-          <Input placeholder="Введите название задачи" />
+          <Input placeholder='Введите название задачи' />
         </Form.Item>
 
         <Form.Item
-          name="description"
-          label="Описание"
+          name='description'
+          label='Описание'
         >
           <TextArea
             rows={4}
-            placeholder="Введите описание задачи (необязательно)"
+            placeholder='Введите описание задачи (необязательно)'
           />
         </Form.Item>
 
-        <Space style={{ width: '100%' }} direction="vertical">
+        <Space style={{ width: '100%' }} direction='vertical'>
           <div style={{ display: 'flex', gap: '16px' }}>
             <Form.Item
-              name="priority"
-              label="Приоритет"
+              name='priority'
+              label='Приоритет'
               style={{ flex: 1 }}
-              initialValue="medium"
+              initialValue='medium'
             >
-              <Select placeholder="Выберите приоритет">
-                <Option value="low">Низкий</Option>
-                <Option value="medium">Средний</Option>
-                <Option value="high">Высокий</Option>
-                <Option value="critical">Критический</Option>
+              <Select placeholder='Выберите приоритет'>
+                <Option value='low'>Низкий</Option>
+                <Option value='medium'>Средний</Option>
+                <Option value='high'>Высокий</Option>
+                <Option value='critical'>Критический</Option>
               </Select>
             </Form.Item>
 
             <Form.Item
-              name="deadline"
-              label="Дедлайн"
+              name='deadline'
+              label='Дедлайн'
               style={{ flex: 1 }}
             >
               <DatePicker
                 style={{ width: '100%' }}
-                placeholder="Выберите дату"
+                placeholder='Выберите дату'
                 disabledDate={(current) => current && current < dayjs().startOf('day')}
               />
             </Form.Item>
           </div>
 
           <Form.Item
-            name="assigneesId"
-            label="Исполнители"
+            name='assigneesId'
+            label='Исполнители'
           >
             <Select
-              mode="multiple"
-              placeholder="Выберите исполнителей"
+              mode='multiple'
+              placeholder='Выберите исполнителей'
               showSearch
               filterOption={(input, option) => {
                 const label = option?.label || '';
                 return label.toString().toLowerCase().includes(input.toLowerCase());
               }}
             >
-              {employees.map(employee => (
+              {employees.map((employee) => (
                 <Option
                   key={employee.id}
                   value={employee.id}
@@ -202,7 +205,7 @@ export function CreateTaskModal({ visible, onClose, onTaskCreated }: CreateTaskM
               onFilesChange={setAttachments}
               maxFiles={5}
               maxSize={10 * 1024 * 1024}
-              accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt"
+              accept='.pdf,.doc,.docx,.jpg,.jpeg,.png,.txt'
             />
           </div>
         </Space>

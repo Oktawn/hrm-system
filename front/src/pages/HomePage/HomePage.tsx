@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Layout, Typography, Card, Row, Col, Statistic, Space, Spin, List, Tag, Alert, Button } from 'antd';
+
 import {
   TeamOutlined,
   ProjectOutlined,
@@ -9,23 +9,25 @@ import {
   ExclamationCircleOutlined,
   EyeOutlined,
 } from '@ant-design/icons';
+import { Layout, Typography, Card, Row, Col, Statistic, Space, Spin, List, Tag, Alert, Button } from 'antd';
+import { useNavigate } from 'react-router-dom';
+
+import departmentsAPI, { type DepartmentStats } from '../../services/departments.service';
+import employeesAPI from '../../services/employees.service';
+import requestsAPI from '../../services/requests.service';
+import { statisticsService } from '../../services/statistics.service';
+import tasksAPI, { type TaskStats, type Task } from '../../services/tasks.service';
+import { useAuthStore } from '../../stores/auth.store';
+import type { EmployeeStats } from '../../types/employee.types';
+import type { Request } from '../../types/request.types';
 import {
   getTaskStatusColor,
   getTaskStatusText,
   getPriorityColor,
   getPriorityText,
   getRequestStatusColor,
-  getRequestStatusText
+  getRequestStatusText,
 } from '../../utils/status.utils';
-import { useNavigate } from 'react-router-dom';
-import { useAuthStore } from '../../stores/auth.store';
-import employeesAPI from '../../services/employees.service';
-import tasksAPI, { type TaskStats, type Task } from '../../services/tasks.service';
-import requestsAPI from '../../services/requests.service';
-import departmentsAPI, { type DepartmentStats } from '../../services/departments.service';
-import { statisticsService } from '../../services/statistics.service';
-import type { EmployeeStats } from '../../types/employee.types';
-import type { Request } from '../../types/request.types';
 
 const { Content } = Layout;
 const { Title, Text } = Typography;
@@ -64,8 +66,10 @@ export function HomePage() {
             recentTasksData,
           ] = await Promise.all([
             employeesAPI.getEmployeeStats().catch(() => ({ total: 0, active: 0, inactive: 0 })),
-            tasksAPI.getStats().then(res => res.data).catch(() => ({ total: 0, todo: 0, inProgress: 0, review: 0, done: 0, cancelled: 0 })),
-            tasksAPI.getRecent(5).then(res => res.data).catch(() => []),
+            tasksAPI.getStats()
+              .then((res) => res.data)
+              .catch(() => ({ total: 0, todo: 0, inProgress: 0, review: 0, done: 0, cancelled: 0 })),
+            tasksAPI.getRecent(5).then((res) => res.data).catch(() => []),
           ]);
 
           setEmployeesStats(employeesStatsData);
@@ -107,7 +111,7 @@ export function HomePage() {
               const statsData = departmentsData.data.map((dept: any) => ({
                 id: dept.id,
                 name: dept.name,
-                employeeCount: dept.employees?.length || 0
+                employeeCount: dept.employees?.length || 0,
               }));
               setDepartmentsStats(statsData);
             }
@@ -155,7 +159,7 @@ export function HomePage() {
     return (
       <Layout style={{ minHeight: '100vh' }}>
         <Content style={{ padding: '24px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-          <Spin size="large" />
+          <Spin size='large' />
         </Content>
       </Layout>
     );
@@ -166,9 +170,9 @@ export function HomePage() {
       <Layout style={{ minHeight: '100vh' }}>
         <Content style={{ padding: '24px' }}>
           <Alert
-            message="Ошибка загрузки"
+            message='Ошибка загрузки'
             description={error}
-            type="error"
+            type='error'
             showIcon
             icon={<ExclamationCircleOutlined />}
           />
@@ -180,10 +184,10 @@ export function HomePage() {
   return (
     <Layout style={{ minHeight: '100vh' }}>
       <Content style={{ padding: '24px' }}>
-        <Space direction="vertical" size="large" style={{ width: '100%' }}>
+        <Space direction='vertical' size='large' style={{ width: '100%' }}>
           <div>
             <Title level={2}>Добро пожаловать, {user?.firstName || 'Пользователь'}!</Title>
-            <Text type="secondary">Обзор системы управления персоналом</Text>
+            <Text type='secondary'>Обзор системы управления персоналом</Text>
           </div>
 
           {/* Статистика */}
@@ -193,7 +197,7 @@ export function HomePage() {
                 <Col xs={24} sm={12} md={6}>
                   <Card>
                     <Statistic
-                      title="Мои активные задачи"
+                      title='Мои активные задачи'
                       value={personalTasksStats.inProgressCount + personalTasksStats.todoCount || 0}
                       prefix={<ProjectOutlined />}
                       valueStyle={{ color: '#1890ff' }}
@@ -203,7 +207,7 @@ export function HomePage() {
                 <Col xs={24} sm={12} md={6}>
                   <Card>
                     <Statistic
-                      title="Мои выполненные задачи"
+                      title='Мои выполненные задачи'
                       value={personalTasksStats.doneCount || 0}
                       prefix={<CheckCircleOutlined />}
                       valueStyle={{ color: '#52c41a' }}
@@ -213,7 +217,7 @@ export function HomePage() {
                 <Col xs={24} sm={12} md={6}>
                   <Card>
                     <Statistic
-                      title="Просроченные задачи"
+                      title='Просроченные задачи'
                       value={personalTasksStats.overdueTasks || 0}
                       prefix={<ExclamationCircleOutlined />}
                       valueStyle={{ color: '#f5222d' }}
@@ -223,13 +227,13 @@ export function HomePage() {
                 <Col xs={24} sm={12} md={6}>
                   <Card>
                     <Statistic
-                      title="Процент выполнения"
+                      title='Процент выполнения'
                       value={personalTasksStats.completionRate || 0}
-                      suffix="%"
+                      suffix='%'
                       prefix={<CheckCircleOutlined />}
                       valueStyle={{
                         color: personalTasksStats.completionRate >= 80 ?
-                          '#52c41a' : personalTasksStats.completionRate >= 50 ? '#faad14' : '#f5222d'
+                          '#52c41a' : personalTasksStats.completionRate >= 50 ? '#faad14' : '#f5222d',
                       }}
                     />
                   </Card>
@@ -243,7 +247,7 @@ export function HomePage() {
                 <Col xs={24} sm={12} md={6}>
                   <Card>
                     <Statistic
-                      title="Общее количество сотрудников"
+                      title='Общее количество сотрудников'
                       value={employeesStats?.total || 0}
                       prefix={<TeamOutlined />}
                       valueStyle={{ color: '#3f8600' }}
@@ -253,8 +257,8 @@ export function HomePage() {
                 <Col xs={24} sm={12} md={6}>
                   <Card>
                     <Statistic
-                      title="Активные задачи"
-                      value={userTasks.filter(task => task.status === 'in_progress' || task.status === 'todo').length || 0}
+                      title='Активные задачи'
+                      value={userTasks.filter((task) => task.status === 'in_progress' || task.status === 'todo').length || 0}
                       prefix={<ProjectOutlined />}
                       valueStyle={{ color: '#1890ff' }}
                     />
@@ -263,8 +267,8 @@ export function HomePage() {
                 <Col xs={24} sm={12} md={6}>
                   <Card>
                     <Statistic
-                      title="Выполненные задачи"
-                      value={userTasks.filter(task => task.status === 'done').length || 0}
+                      title='Выполненные задачи'
+                      value={userTasks.filter((task) => task.status === 'done').length || 0}
                       prefix={<CheckCircleOutlined />}
                       valueStyle={{ color: '#52c41a' }}
                     />
@@ -273,7 +277,7 @@ export function HomePage() {
                 <Col xs={24} sm={12} md={6}>
                   <Card>
                     <Statistic
-                      title="Количество отделов"
+                      title='Количество отделов'
                       value={departmentsStats.length}
                       prefix={<ApartmentOutlined />}
                       valueStyle={{ color: '#722ed1' }}
@@ -299,8 +303,8 @@ export function HomePage() {
                 <Col xs={24} sm={12} md={6}>
                   <Card>
                     <Statistic
-                      title="Мои активные задачи"
-                      value={userTasks.filter(task => task.status === 'in_progress' || task.status === 'todo').length || 0}
+                      title='Мои активные задачи'
+                      value={userTasks.filter((task) => task.status === 'in_progress' || task.status === 'todo').length || 0}
                       prefix={<ProjectOutlined />}
                       valueStyle={{ color: '#1890ff' }}
                     />
@@ -309,8 +313,8 @@ export function HomePage() {
                 <Col xs={24} sm={12} md={6}>
                   <Card>
                     <Statistic
-                      title="Мои выполненные задачи"
-                      value={userTasks.filter(task => task.status === 'done').length || 0}
+                      title='Мои выполненные задачи'
+                      value={userTasks.filter((task) => task.status === 'done').length || 0}
                       prefix={<CheckCircleOutlined />}
                       valueStyle={{ color: '#52c41a' }}
                     />
@@ -319,7 +323,7 @@ export function HomePage() {
                 <Col xs={24} sm={12} md={6}>
                   <Card>
                     <Statistic
-                      title="Всего моих задач"
+                      title='Всего моих задач'
                       value={userTasks.length || 0}
                       prefix={<ProjectOutlined />}
                       valueStyle={{ color: '#722ed1' }}
@@ -334,7 +338,7 @@ export function HomePage() {
                 <Col xs={24} sm={12} md={6}>
                   <Card>
                     <Statistic
-                      title="Общее количество сотрудников"
+                      title='Общее количество сотрудников'
                       value={employeesStats?.total || 0}
                       prefix={<TeamOutlined />}
                       valueStyle={{ color: '#3f8600' }}
@@ -344,7 +348,7 @@ export function HomePage() {
                 <Col xs={24} sm={12} md={6}>
                   <Card>
                     <Statistic
-                      title="Активные задачи"
+                      title='Активные задачи'
                       value={tasksStats?.inProgress || 0}
                       prefix={<ProjectOutlined />}
                       valueStyle={{ color: '#1890ff' }}
@@ -354,7 +358,7 @@ export function HomePage() {
                 <Col xs={24} sm={12} md={6}>
                   <Card>
                     <Statistic
-                      title="Выполненные задачи"
+                      title='Выполненные задачи'
                       value={tasksStats?.done || 0}
                       prefix={<CheckCircleOutlined />}
                       valueStyle={{ color: '#52c41a' }}
@@ -364,7 +368,7 @@ export function HomePage() {
                 <Col xs={24} sm={12} md={6}>
                   <Card>
                     <Statistic
-                      title="Количество отделов"
+                      title='Количество отделов'
                       value={departmentsStats.length}
                       prefix={<ApartmentOutlined />}
                       valueStyle={{ color: '#722ed1' }}
@@ -380,11 +384,11 @@ export function HomePage() {
             {user?.role === 'employee' && personalTasksStats && (
               <>
                 <Col xs={24} lg={12}>
-                  <Card title="Статистика по задачам" size="small">
+                  <Card title='Статистика по задачам' size='small'>
                     <Row gutter={[16, 16]}>
                       <Col span={8}>
                         <Statistic
-                          title="К выполнению"
+                          title='К выполнению'
                           value={personalTasksStats.todoCount || 0}
                           valueStyle={{ color: '#faad14' }}
                           prefix={<ClockCircleOutlined />}
@@ -392,7 +396,7 @@ export function HomePage() {
                       </Col>
                       <Col span={8}>
                         <Statistic
-                          title="В работе"
+                          title='В работе'
                           value={personalTasksStats.inProgressCount || 0}
                           valueStyle={{ color: '#1890ff' }}
                           prefix={<ProjectOutlined />}
@@ -400,7 +404,7 @@ export function HomePage() {
                       </Col>
                       <Col span={8}>
                         <Statistic
-                          title="Выполнено"
+                          title='Выполнено'
                           value={personalTasksStats.doneCount || 0}
                           valueStyle={{ color: '#52c41a' }}
                           prefix={<CheckCircleOutlined />}
@@ -412,10 +416,10 @@ export function HomePage() {
                 <Col xs={24} lg={12}>
                   <Card
                     title={employeeDepartmentStats ? `Сотрудники в отделе "${employeeDepartmentStats.name}"` : 'Статистика отдела'}
-                    size="small"
+                    size='small'
                     extra={
                       <Button
-                        type="link"
+                        type='link'
                         icon={<EyeOutlined />}
                         onClick={() => navigate('/employees')}
                       >
@@ -426,7 +430,7 @@ export function HomePage() {
                     <Row gutter={[16, 16]}>
                       <Col span={24}>
                         <Statistic
-                          title="Всего сотрудников в отделе"
+                          title='Всего сотрудников в отделе'
                           value={employeeDepartmentStats?.employeeCount || 0}
                           valueStyle={{ color: '#1890ff' }}
                           prefix={<TeamOutlined />}
@@ -442,11 +446,11 @@ export function HomePage() {
             {(user?.role === 'hr' || user?.role === 'manager' || user?.role === 'admin') && (
               <>
                 <Col xs={24} lg={12}>
-                  <Card title="Статистика по задачам" size="small">
+                  <Card title='Статистика по задачам' size='small'>
                     <Row gutter={[16, 16]}>
                       <Col span={8}>
                         <Statistic
-                          title="К выполнению"
+                          title='К выполнению'
                           value={tasksStats?.todo || 0}
                           valueStyle={{ color: '#faad14' }}
                           prefix={<ClockCircleOutlined />}
@@ -454,7 +458,7 @@ export function HomePage() {
                       </Col>
                       <Col span={8}>
                         <Statistic
-                          title="В работе"
+                          title='В работе'
                           value={tasksStats?.inProgress || 0}
                           valueStyle={{ color: '#1890ff' }}
                           prefix={<ProjectOutlined />}
@@ -462,7 +466,7 @@ export function HomePage() {
                       </Col>
                       <Col span={8}>
                         <Statistic
-                          title="Выполнено"
+                          title='Выполнено'
                           value={tasksStats?.done || 0}
                           valueStyle={{ color: '#52c41a' }}
                           prefix={<CheckCircleOutlined />}
@@ -474,11 +478,11 @@ export function HomePage() {
 
                 <Col xs={24} lg={12}>
                   <Card
-                    title="Статистика по сотрудникам"
-                    size="small"
+                    title='Статистика по сотрудникам'
+                    size='small'
                     extra={
                       <Button
-                        type="link"
+                        type='link'
                         icon={<EyeOutlined />}
                         onClick={() => navigate('/employees')}
                       >
@@ -489,7 +493,7 @@ export function HomePage() {
                     <Row gutter={[16, 16]}>
                       <Col span={12}>
                         <Statistic
-                          title="Активные"
+                          title='Активные'
                           value={employeesStats?.active || 0}
                           valueStyle={{ color: '#52c41a' }}
                           prefix={<TeamOutlined />}
@@ -497,7 +501,7 @@ export function HomePage() {
                       </Col>
                       <Col span={12}>
                         <Statistic
-                          title="Неактивные"
+                          title='Неактивные'
                           value={employeesStats?.inactive || 0}
                           valueStyle={{ color: '#f5222d' }}
                           prefix={<TeamOutlined />}
@@ -515,10 +519,10 @@ export function HomePage() {
                 <Col xs={24} lg={12}>
                   <Card
                     title={`Статистика отдела "${employeeDepartmentStats.name}"`}
-                    size="small"
+                    size='small'
                     extra={
                       <Button
-                        type="link"
+                        type='link'
                         icon={<EyeOutlined />}
                         onClick={() => navigate('/employees')}
                       >
@@ -529,7 +533,7 @@ export function HomePage() {
                     <Row gutter={[16, 16]}>
                       <Col span={24}>
                         <Statistic
-                          title="Всего сотрудников в отделе"
+                          title='Всего сотрудников в отделе'
                           value={employeeDepartmentStats.employeeCount || 0}
                           valueStyle={{ color: '#1890ff' }}
                           prefix={<TeamOutlined />}
@@ -540,11 +544,11 @@ export function HomePage() {
                 </Col>
                 <Col xs={24} lg={12}>
                   <Card
-                    title="Мои задачи"
-                    size="small"
+                    title='Мои задачи'
+                    size='small'
                     extra={
                       <Button
-                        type="link"
+                        type='link'
                         icon={<EyeOutlined />}
                         onClick={() => navigate('/tasks?myTasks=true')}
                       >
@@ -555,24 +559,24 @@ export function HomePage() {
                     <Row gutter={[16, 16]}>
                       <Col span={8}>
                         <Statistic
-                          title="К выполнению"
-                          value={userTasks.filter(task => task.status === 'todo').length || 0}
+                          title='К выполнению'
+                          value={userTasks.filter((task) => task.status === 'todo').length || 0}
                           valueStyle={{ color: '#faad14' }}
                           prefix={<ClockCircleOutlined />}
                         />
                       </Col>
                       <Col span={8}>
                         <Statistic
-                          title="В работе"
-                          value={userTasks.filter(task => task.status === 'in_progress').length || 0}
+                          title='В работе'
+                          value={userTasks.filter((task) => task.status === 'in_progress').length || 0}
                           valueStyle={{ color: '#1890ff' }}
                           prefix={<ProjectOutlined />}
                         />
                       </Col>
                       <Col span={8}>
                         <Statistic
-                          title="Выполнено"
-                          value={userTasks.filter(task => task.status === 'done').length || 0}
+                          title='Выполнено'
+                          value={userTasks.filter((task) => task.status === 'done').length || 0}
                           valueStyle={{ color: '#52c41a' }}
                           prefix={<CheckCircleOutlined />}
                         />
@@ -589,11 +593,11 @@ export function HomePage() {
             {(user?.role === 'admin' || user?.role === 'hr' || user?.role === 'manager') && (
               <Col xs={24} lg={user && user.role !== 'admin' ? 8 : 12}>
                 <Card
-                  title="Последние задачи"
-                  size="small"
+                  title='Последние задачи'
+                  size='small'
                   extra={
                     <Button
-                      type="link"
+                      type='link'
                       icon={<EyeOutlined />}
                       onClick={() => navigate('/tasks')}
                     >
@@ -618,8 +622,8 @@ export function HomePage() {
                               {getPriorityText(task.priority)}
                             </Tag>
                             {task.assignees && task.assignees.length > 0 && (
-                              <Text type="secondary" style={{ marginLeft: '8px' }}>
-                                Исполнители: {task.assignees.map(a => `${a.firstName} ${a.lastName}`).join(', ')}
+                              <Text type='secondary' style={{ marginLeft: '8px' }}>
+                                Исполнители: {task.assignees.map((a) => `${a.firstName} ${a.lastName}`).join(', ')}
                               </Text>
                             )}
                           </div>
@@ -635,11 +639,11 @@ export function HomePage() {
             {user && user.role !== 'admin' && (
               <Col xs={24} lg={user.role === 'employee' ? 12 : (user.role === 'head' ? 12 : 8)}>
                 <Card
-                  title="Мои задачи"
-                  size="small"
+                  title='Мои задачи'
+                  size='small'
                   extra={
                     <Button
-                      type="link"
+                      type='link'
                       icon={<EyeOutlined />}
                       onClick={() => navigate('/tasks?myTasks=true')}
                     >
@@ -676,10 +680,10 @@ export function HomePage() {
             <Col xs={24} lg={user && user.role !== 'admin' ? (user.role === 'employee' || user.role === 'head' ? 12 : 8) : 12}>
               <Card
                 title={user?.role === 'employee' ? 'Мои заявки' : (user?.role === 'head' ? 'Заявки отдела' : 'Последние заявки')}
-                size="small"
+                size='small'
                 extra={
                   <Button
-                    type="link"
+                    type='link'
                     icon={<EyeOutlined />}
                     onClick={() => navigate('/requests')}
                   >
@@ -700,11 +704,11 @@ export function HomePage() {
                           </Tag>
                         </div>
                         <div style={{ marginTop: '8px' }}>
-                          <Text type="secondary">
+                          <Text type='secondary'>
                             {request.creator ? `${request.creator.firstName} ${request.creator.lastName}` : 'Неизвестный сотрудник'}
                           </Text>
                           {request.assignee && (
-                            <Text type="secondary" style={{ marginLeft: '8px' }}>
+                            <Text type='secondary' style={{ marginLeft: '8px' }}>
                               • Назначен: {request.assignee.firstName} {request.assignee.lastName}
                             </Text>
                           )}

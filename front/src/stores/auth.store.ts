@@ -1,8 +1,10 @@
 import { create } from 'zustand';
 import { devtools, persist } from 'zustand/middleware';
-import type { AuthState, LoginRequest, User } from '../types/auth.types';
-import { authAPI } from '../services/auth.service';
+
 import { useNavigationStore } from './navigation.store';
+import { authAPI } from '../services/auth.service';
+import type { AuthState, LoginRequest, User } from '../types/auth.types';
+
 
 interface AuthActions {
   login: (credentials: LoginRequest) => Promise<void>;
@@ -109,7 +111,7 @@ export const useAuthStore = create<AuthStore>()(
 
         updateUser: (userData: Partial<User>) => {
           set((state) => ({
-            user: state.user ? { ...state.user, ...userData } : null
+            user: state.user ? { ...state.user, ...userData } : null,
           }));
         },
       }),
@@ -119,10 +121,10 @@ export const useAuthStore = create<AuthStore>()(
           user: state.user,
           isAuthenticated: state.isAuthenticated,
         }),
-      }
+      },
     ),
     {
       name: 'auth-store',
-    }
-  )
+    },
+  ),
 );

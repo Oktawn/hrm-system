@@ -1,13 +1,15 @@
 import { useEffect, useState, useCallback } from 'react';
-import { Layout, Typography, Card, Row, Col, Button, Input, Select, Tag, Avatar, Space, Modal, Descriptions, Spin, message, Pagination } from 'antd';
+
 import { PlusOutlined, SearchOutlined, UserOutlined, EyeOutlined, EditOutlined } from '@ant-design/icons';
-import { useAuthStore } from '../../stores/auth.store';
-import employeesAPI from '../../services/employees.service';
+import { Layout, Typography, Card, Row, Col, Button, Input, Select, Tag, Avatar, Space, Modal, Descriptions, Spin, message, Pagination } from 'antd';
+import { debounce } from 'lodash';
+
 import { CreateEmployeeModal } from '../../components/CreateEmployeeModal/CreateEmployeeModal';
 import { EditEmployeeModal } from '../../components/EditEmployeeModal/EditEmployeeModal';
-import { debounce } from 'lodash';
-import { getRoleColor, getRoleText } from '../../utils/status.utils';
+import employeesAPI from '../../services/employees.service';
+import { useAuthStore } from '../../stores/auth.store';
 import type { Employee } from '../../types/employee.types';
+import { getRoleColor, getRoleText } from '../../utils/status.utils';
 
 const { Content } = Layout;
 const { Title, Text } = Typography;
@@ -46,7 +48,7 @@ export function EmployeesPage() {
       const response = await employeesAPI.getAll({
         page: currentPage,
         limit: pageSize,
-        ...filters
+        ...filters,
       });
       const employeesData = response.data.data || [];
       setEmployees(employeesData);
@@ -91,7 +93,7 @@ export function EmployeesPage() {
       setCurrentPage(1);
       fetchEmployees(Object.keys(filters).length > 0 ? filters : undefined);
     }, 500),
-    [fetchEmployees]
+    [fetchEmployees],
   );
 
   useEffect(() => {
@@ -100,7 +102,15 @@ export function EmployeesPage() {
     } else {
       debouncedSearch(searchText, departmentFilter, positionFilter, activeFilter);
     }
-  }, [searchText, departmentFilter, positionFilter, activeFilter, currentPage, pageSize, fetchEmployees, debouncedSearch]);
+  }, [searchText,
+    departmentFilter,
+    positionFilter,
+    activeFilter,
+    currentPage,
+    pageSize,
+    fetchEmployees,
+    debouncedSearch,
+  ]);
 
   const filteredEmployees = employees;
 
@@ -121,12 +131,12 @@ export function EmployeesPage() {
   };
 
   const uniqueDepartments = Array.from(
-    new Set(allEmployees.filter(e => e.department).map(e => e.department!.id))
-  ).map(id => allEmployees.find(e => e.department?.id === id)?.department).filter(Boolean);
+    new Set(allEmployees.filter((e) => e.department).map((e) => e.department!.id)),
+  ).map((id) => allEmployees.find((e) => e.department?.id === id)?.department).filter(Boolean);
 
   const uniquePositions = Array.from(
-    new Set(allEmployees.filter(e => e.position).map(e => e.position!.id))
-  ).map(id => allEmployees.find(e => e.position?.id === id)?.position).filter(Boolean);
+    new Set(allEmployees.filter((e) => e.position).map((e) => e.position!.id)),
+  ).map((id) => allEmployees.find((e) => e.position?.id === id)?.position).filter(Boolean);
 
   return (
     <Layout style={{ minHeight: '100vh' }}>
@@ -136,7 +146,7 @@ export function EmployeesPage() {
             <Title level={2}>Сотрудники</Title>
             {(user?.role === 'admin' || user?.role === 'hr') && (
               <Button
-                type="primary"
+                type='primary'
                 icon={<PlusOutlined />}
                 onClick={() => setCreateModalVisible(true)}
               >
@@ -147,40 +157,40 @@ export function EmployeesPage() {
 
           <Space style={{ marginBottom: '16px', flexWrap: 'wrap' }}>
             <Input
-              placeholder="Поиск по имени или email"
+              placeholder='Поиск по имени или email'
               prefix={<SearchOutlined />}
               style={{ width: 250 }}
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
             />
             <Select
-              placeholder="Отдел"
+              placeholder='Отдел'
               style={{ width: 200 }}
               allowClear
               value={departmentFilter}
               onChange={setDepartmentFilter}
             >
-              {uniqueDepartments.map(dept => (
+              {uniqueDepartments.map((dept) => (
                 <Option key={dept!.id} value={dept!.id}>
                   {dept!.name}
                 </Option>
               ))}
             </Select>
             <Select
-              placeholder="Должность"
+              placeholder='Должность'
               style={{ width: 200 }}
               allowClear
               value={positionFilter}
               onChange={setPositionFilter}
             >
-              {uniquePositions.map(pos => (
+              {uniquePositions.map((pos) => (
                 <Option key={pos!.id} value={pos!.id}>
                   {pos!.name}
                 </Option>
               ))}
             </Select>
             <Select
-              placeholder="Статус"
+              placeholder='Статус'
               style={{ width: 150 }}
               allowClear
               value={activeFilter}
@@ -213,7 +223,7 @@ export function EmployeesPage() {
 
         {loading ? (
           <div style={{ display: 'flex', justifyContent: 'center', padding: '50px' }}>
-            <Spin size="large" />
+            <Spin size='large' />
           </div>
         ) : (
           <Row gutter={[16, 16]}>
@@ -225,17 +235,17 @@ export function EmployeesPage() {
                   styles={{ body: { flex: 1, display: 'flex', flexDirection: 'column' } }}
                   actions={[
                     <EyeOutlined
-                      key="view"
+                      key='view'
                       onClick={() => showEmployeeDetails(employee)}
-                      title="Подробности"
+                      title='Подробности'
                     />,
                     ...(user?.role === 'admin' || user?.role === 'hr' ? [
-                      <EditOutlined 
-                        key="edit" 
-                        title="Редактировать" 
+                      <EditOutlined
+                        key='edit'
+                        title='Редактировать'
                         onClick={() => showEditEmployee(employee)}
-                      />
-                    ] : [])
+                      />,
+                    ] : []),
                   ]}
                 >
                   <Card.Meta
@@ -270,7 +280,7 @@ export function EmployeesPage() {
                     description={
                       <div>
                         <div style={{ marginBottom: '4px' }}>
-                          <Text type="secondary">{employee.user?.email || 'Нет email'}</Text>
+                          <Text type='secondary'>{employee.user?.email || 'Нет email'}</Text>
                         </div>
                         {employee.position && (
                           <div style={{ marginBottom: '4px' }}>
@@ -301,7 +311,7 @@ export function EmployeesPage() {
 
         {filteredEmployees.length === 0 && !loading && (
           <div style={{ textAlign: 'center', padding: '50px' }}>
-            <Text type="secondary">Сотрудники не найдены</Text>
+            <Text type='secondary'>Сотрудники не найдены</Text>
           </div>
         )}
 
@@ -330,13 +340,13 @@ export function EmployeesPage() {
           open={detailModalVisible}
           onCancel={() => setDetailModalVisible(false)}
           footer={[
-            <Button key="close" onClick={() => setDetailModalVisible(false)}>
+            <Button key='close' onClick={() => setDetailModalVisible(false)}>
               Закрыть
             </Button>,
             ...(user?.role === 'admin' || user?.role === 'hr' ? [
-              <Button 
-                key="edit" 
-                type="primary" 
+              <Button
+                key='edit'
+                type='primary'
                 icon={<EditOutlined />}
                 onClick={() => {
                   setDetailModalVisible(false);
@@ -346,8 +356,8 @@ export function EmployeesPage() {
                 }}
               >
                 Редактировать
-              </Button>
-            ] : [])
+              </Button>,
+            ] : []),
           ]}
           width={600}
         >
@@ -376,45 +386,45 @@ export function EmployeesPage() {
               </div>
 
               <Descriptions column={1} bordered>
-                <Descriptions.Item label="Имя">
+                <Descriptions.Item label='Имя'>
                   {selectedEmployee.firstName}
                 </Descriptions.Item>
-                <Descriptions.Item label="Фамилия">
+                <Descriptions.Item label='Фамилия'>
                   {selectedEmployee.lastName}
                 </Descriptions.Item>
-                <Descriptions.Item label="Email">
+                <Descriptions.Item label='Email'>
                   {selectedEmployee.user?.email}
                 </Descriptions.Item>
                 {selectedEmployee.phone && (
-                  <Descriptions.Item label="Телефон">
+                  <Descriptions.Item label='Телефон'>
                     {selectedEmployee.phone}
                   </Descriptions.Item>
                 )}
                 {selectedEmployee.tgUsername && (
-                  <Descriptions.Item label="Telegram">
+                  <Descriptions.Item label='Telegram'>
                     {selectedEmployee.tgUsername}
                   </Descriptions.Item>
                 )}
                 {selectedEmployee.position && (
-                  <Descriptions.Item label="Должность">
+                  <Descriptions.Item label='Должность'>
                     {selectedEmployee.position.name}
                   </Descriptions.Item>
                 )}
                 {selectedEmployee.department && (
-                  <Descriptions.Item label="Отдел">
+                  <Descriptions.Item label='Отдел'>
                     {selectedEmployee.department.name}
                   </Descriptions.Item>
                 )}
                 {selectedEmployee.hireDate && (
-                  <Descriptions.Item label="Дата найма">
+                  <Descriptions.Item label='Дата найма'>
                     {new Date(selectedEmployee.hireDate).toLocaleDateString()}
                   </Descriptions.Item>
                 )}
                 {selectedEmployee.assignedManager && (
-                  <Descriptions.Item label="Ответственный менеджер">
+                  <Descriptions.Item label='Ответственный менеджер'>
                     {selectedEmployee.assignedManager.lastName} {selectedEmployee.assignedManager.firstName}
                     {selectedEmployee.assignedManager.role && (
-                      <Tag color="blue" style={{ marginLeft: 8 }}>
+                      <Tag color='blue' style={{ marginLeft: 8 }}>
                         {getRoleText(selectedEmployee.assignedManager.role)}
                       </Tag>
                     )}
@@ -422,10 +432,10 @@ export function EmployeesPage() {
                 )}
                 {user?.role === 'admin' && (
                   <>
-                    <Descriptions.Item label="Дата создания">
+                    <Descriptions.Item label='Дата создания'>
                       {new Date(selectedEmployee.createdAt).toLocaleDateString()}
                     </Descriptions.Item>
-                    <Descriptions.Item label="Последнее обновление">
+                    <Descriptions.Item label='Последнее обновление'>
                       {new Date(selectedEmployee.updatedAt).toLocaleDateString()}
                     </Descriptions.Item>
                   </>

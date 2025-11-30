@@ -27,7 +27,7 @@ export const useNavigationStore = create<NavigationStore>()(
           const currentState = get();
           set({ 
             previousPath: currentState.lastVisitedPath,
-            lastVisitedPath: path 
+            lastVisitedPath: path, 
           });
         }
       },
@@ -56,8 +56,8 @@ export const useNavigationStore = create<NavigationStore>()(
         lastVisitedPath: state.lastVisitedPath,
         previousPath: state.previousPath,
       }),
-    }
-  )
+    },
+  ),
 );
 
 export const useNavigation = () => {

@@ -1,5 +1,6 @@
-import type { TaskStatistics, TaskStatisticsFilter } from '../types/statistics.types';
 import { api } from './auth.service';
+import type { TaskStatistics, TaskStatisticsFilter } from '../types/statistics.types';
+
 
 class TaskStatisticsService {
   async getStatistics(filter?: TaskStatisticsFilter): Promise<{ success: boolean; data: TaskStatistics[] }> {
@@ -67,7 +68,8 @@ class TaskStatisticsService {
     return response.data;
   }
 
-  async getPersonalStatistics(filter?: { dateFrom?: string; dateTo?: string }): Promise<{ success: boolean; data: any }> {
+  async getPersonalStatistics(filter?: { dateFrom?: string; dateTo?: string }):
+    Promise<{ success: boolean; data: any }> {
     const params = new URLSearchParams();
 
     if (filter?.dateFrom) params.append('dateFrom', filter.dateFrom);

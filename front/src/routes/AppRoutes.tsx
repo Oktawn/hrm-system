@@ -1,21 +1,22 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
-import { LoginPage } from '../pages/LoginPage/LoginPage';
-import { HomePage } from '../pages/HomePage/HomePage';
-import { ProfilePage } from '../pages/ProfilePage/ProfilePage';
-import { TasksPage } from '../pages/TasksPage/TasksPage';
-import { TaskStatisticsPage } from '../pages/TaskStatisticsPage/TaskStatisticsPage';
-import { RequestsPage } from '../pages/RequestsPage/RequestsPage';
-import { DocumentsPage } from '../pages/DocumentsPage/DocumentsPage';
-import { EmployeesPage } from '../pages/EmployeesPage/EmployeesPage';
+
 import { AppLayout } from '../components/Layout/AppLayout';
 import { ProtectedRoute } from '../components/ProtectedRoute/ProtectedRoute';
+import { DocumentsPage } from '../pages/DocumentsPage/DocumentsPage';
+import { EmployeesPage } from '../pages/EmployeesPage/EmployeesPage';
+import { HomePage } from '../pages/HomePage/HomePage';
+import { LoginPage } from '../pages/LoginPage/LoginPage';
+import { ProfilePage } from '../pages/ProfilePage/ProfilePage';
+import { RequestsPage } from '../pages/RequestsPage/RequestsPage';
+import { TasksPage } from '../pages/TasksPage/TasksPage';
+import { TaskStatisticsPage } from '../pages/TaskStatisticsPage/TaskStatisticsPage';
 
 export function AppRoutes() {
   return (
     <Routes>
-      <Route path="/login" element={<LoginPage />} />
+      <Route path='/login' element={<LoginPage />} />
       <Route
-        path="/"
+        path='/'
         element={
           <ProtectedRoute>
             <AppLayout>
@@ -25,7 +26,7 @@ export function AppRoutes() {
         }
       />
       <Route
-        path="/employees"
+        path='/employees'
         element={
           <ProtectedRoute>
             <AppLayout>
@@ -35,7 +36,7 @@ export function AppRoutes() {
         }
       />
       <Route
-        path="/tasks"
+        path='/tasks'
         element={
           <ProtectedRoute>
             <AppLayout>
@@ -45,7 +46,7 @@ export function AppRoutes() {
         }
       />
       <Route
-        path="/task-statistics"
+        path='/task-statistics'
         element={
           <ProtectedRoute>
             <AppLayout>
@@ -55,7 +56,7 @@ export function AppRoutes() {
         }
       />
       <Route
-        path="/requests"
+        path='/requests'
         element={
           <ProtectedRoute>
             <AppLayout>
@@ -65,7 +66,7 @@ export function AppRoutes() {
         }
       />
       <Route
-        path="/documents"
+        path='/documents'
         element={
           <ProtectedRoute>
             <AppLayout>
@@ -75,7 +76,7 @@ export function AppRoutes() {
         }
       />
       <Route
-        path="/profile"
+        path='/profile'
         element={
           <ProtectedRoute>
             <AppLayout>
@@ -85,7 +86,7 @@ export function AppRoutes() {
         }
       />
       <Route
-        path="/settings"
+        path='/settings'
         element={
           <ProtectedRoute>
             <AppLayout>
@@ -97,7 +98,7 @@ export function AppRoutes() {
           </ProtectedRoute>
         }
       />
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path='*' element={<Navigate to='/' replace />} />
     </Routes>
   );
 }

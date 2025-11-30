@@ -1,4 +1,13 @@
 import { useState, useEffect, useCallback } from 'react';
+
+import {
+  EyeOutlined,
+  DownloadOutlined,
+  FileTextOutlined,
+  SearchOutlined,
+  CheckOutlined,
+  CloseOutlined,
+} from '@ant-design/icons';
 import {
   Table,
   Card,
@@ -10,21 +19,14 @@ import {
   message,
   Modal,
   Typography,
-  Tooltip
+  Tooltip,
 } from 'antd';
-import {
-  EyeOutlined,
-  DownloadOutlined,
-  FileTextOutlined,
-  SearchOutlined,
-  CheckOutlined,
-  CloseOutlined
-} from '@ant-design/icons';
+
 import documentsAPI from '../../services/documents.service';
 import { useAuthStore } from '../../stores/auth.store';
+import type { DocumentFilter, Document } from '../../types/document.types';
 import { getDocumentStatusColor, getDocumentStatusText, getDocumentTypeText, getDocumentTypeColor } from '../../utils/status.utils';
 import './DocumentsPage.css';
-import type { DocumentFilter, Document } from '../../types/document.types';
 
 const { Title } = Typography;
 const { Option } = Select;
@@ -45,7 +47,8 @@ export function DocumentsPage() {
 
 
 
-  const fetchDocuments = useCallback(async (page: number = 1, pageSize: number = 10, currentFilter: DocumentFilter = {}) => {
+  const fetchDocuments = useCallback(async (page: number = 1, pageSize: number = 10,
+    currentFilter: DocumentFilter = {}) => {
     try {
       setLoading(true);
       let response;
@@ -56,14 +59,14 @@ export function DocumentsPage() {
         let filteredDocuments = [...(response.data || [])];
 
         if (currentFilter.status) {
-          filteredDocuments = filteredDocuments.filter(doc => doc.status === currentFilter.status);
+          filteredDocuments = filteredDocuments.filter((doc) => doc.status === currentFilter.status);
         }
         if (currentFilter.type) {
-          filteredDocuments = filteredDocuments.filter(doc => doc.type === currentFilter.type);
+          filteredDocuments = filteredDocuments.filter((doc) => doc.type === currentFilter.type);
         }
         if (currentFilter.title) {
-          filteredDocuments = filteredDocuments.filter(doc =>
-            doc.title.toLowerCase().includes(currentFilter.title!.toLowerCase())
+          filteredDocuments = filteredDocuments.filter((doc) =>
+            doc.title.toLowerCase().includes(currentFilter.title!.toLowerCase()),
           );
         }
 
@@ -85,7 +88,7 @@ export function DocumentsPage() {
         }
 
         setDocuments(filteredDocuments);
-        setPagination(prev => ({
+        setPagination((prev) => ({
           ...prev,
           total: filteredDocuments.length,
           current: 1,
@@ -154,7 +157,7 @@ export function DocumentsPage() {
             title: 'Отклонение документа',
             content: (
               <Input.TextArea
-                placeholder="Укажите причину отклонения..."
+                placeholder='Укажите причину отклонения...'
                 onChange={(e) => resolve(e.target.value)}
               />
             ),
@@ -234,24 +237,24 @@ export function DocumentsPage() {
     if (document.status === 'under_review') {
       if (['admin', 'hr', 'manager'].includes(user?.role || '')) {
         actions.push(
-          <Tooltip title="Подписать документ" key="sign">
+          <Tooltip title='Подписать документ' key='sign'>
             <Button
-              type="text"
+              type='text'
               icon={<CheckOutlined />}
               onClick={() => handleStatusChange(document.id, 'signed')}
               style={{ color: '#52c41a' }}
             />
-          </Tooltip>
+          </Tooltip>,
         );
         actions.push(
-          <Tooltip title="Отклонить документ" key="reject">
+          <Tooltip title='Отклонить документ' key='reject'>
             <Button
-              type="text"
+              type='text'
               icon={<CloseOutlined />}
               onClick={() => handleStatusChange(document.id, 'rejected')}
               style={{ color: '#ff4d4f' }}
             />
-          </Tooltip>
+          </Tooltip>,
         );
       }
     }
@@ -324,17 +327,17 @@ export function DocumentsPage() {
       width: '15%',
       render: (_: any, record: Document) => (
         <Space>
-          <Tooltip title="Скачать документ">
+          <Tooltip title='Скачать документ'>
             <Button
-              type="text"
+              type='text'
               icon={<DownloadOutlined />}
               onClick={() => handleDownload(record)}
               disabled={!record.fileUrl}
             />
           </Tooltip>
-          <Tooltip title="Просмотреть документ">
+          <Tooltip title='Просмотреть документ'>
             <Button
-              type="text"
+              type='text'
               icon={<EyeOutlined />}
               onClick={() => handleViewDocument(record)}
             />
@@ -346,48 +349,48 @@ export function DocumentsPage() {
   ];
 
   return (
-    <div className="documents-page">
-      <div className="documents-header">
-        <div className="header-title">
+    <div className='documents-page'>
+      <div className='documents-header'>
+        <div className='header-title'>
           <Title level={2}>
             {isEmployee ? 'Мои документы' : 'Документы'}
           </Title>
         </div>
 
-        <div className="header-filters">
+        <div className='header-filters'>
           <Space wrap>
             {!isEmployee && (
               <Input
-                placeholder="Поиск по названию"
+                placeholder='Поиск по названию'
                 prefix={<SearchOutlined />}
                 style={{ width: 200 }}
                 onChange={(e) => setFilter({ ...filter, title: e.target.value })}
               />
             )}
             <Select
-              placeholder="Тип документа"
+              placeholder='Тип документа'
               style={{ width: 180 }}
               allowClear
               onChange={(value) => setFilter({ ...filter, type: value })}
             >
-              <Option value="work_certificate">Справка с места работы</Option>
-              <Option value="salary_certificate">Справка о доходах</Option>
-              <Option value="employment_certificate">Справка о трудоустройстве</Option>
-              <Option value="personal_data_extract">Выписка из личного дела</Option>
-              <Option value="contract_copy">Копия трудового договора</Option>
-              <Option value="other">Другое</Option>
+              <Option value='work_certificate'>Справка с места работы</Option>
+              <Option value='salary_certificate'>Справка о доходах</Option>
+              <Option value='employment_certificate'>Справка о трудоустройстве</Option>
+              <Option value='personal_data_extract'>Выписка из личного дела</Option>
+              <Option value='contract_copy'>Копия трудового договора</Option>
+              <Option value='other'>Другое</Option>
             </Select>
             <Select
-              placeholder="Статус"
+              placeholder='Статус'
               style={{ width: 150 }}
               allowClear
               onChange={(value) => setFilter({ ...filter, status: value })}
             >
-              <Option value="under_review">На рассмотрении</Option>
-              <Option value="signed">Подписан</Option>
-              <Option value="rejected">Отказано</Option>
-              <Option value="draft">Черновик</Option>
-              <Option value="expired">Истёк срок</Option>
+              <Option value='under_review'>На рассмотрении</Option>
+              <Option value='signed'>Подписан</Option>
+              <Option value='rejected'>Отказано</Option>
+              <Option value='draft'>Черновик</Option>
+              <Option value='expired'>Истёк срок</Option>
             </Select>
           </Space>
         </div>
@@ -398,7 +401,7 @@ export function DocumentsPage() {
           columns={columns}
           dataSource={documents}
           loading={loading}
-          rowKey="id"
+          rowKey='id'
           onChange={handleTableChange}
           pagination={{
             current: pagination.current,
@@ -408,11 +411,11 @@ export function DocumentsPage() {
             showQuickJumper: true,
             showTotal: (total) => `Всего: ${total} документов`,
             onChange: (page, pageSize) => {
-              setPagination(prev => ({ ...prev, current: page, pageSize }));
+              setPagination((prev) => ({ ...prev, current: page, pageSize }));
               fetchDocuments(page, pageSize, filter);
             },
             onShowSizeChange: (_, size) => {
-              setPagination(prev => ({ ...prev, current: 1, pageSize: size }));
+              setPagination((prev) => ({ ...prev, current: 1, pageSize: size }));
               fetchDocuments(1, size, filter);
             },
           }}
